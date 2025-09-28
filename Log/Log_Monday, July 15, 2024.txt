@@ -1,0 +1,74 @@
+7/15/2024 3:14:43 PM : Info:Entering Method GetUserDetails
+7/15/2024 3:18:19 PM : Info:Entering Method InsertPaymentSchedule
+7/15/2024 3:27:17 PM : Info:Entering Method DeactivateScheduleStatus
+7/15/2024 3:27:23 PM : Info:Entering Method DeactivateScheduleStatus
+7/15/2024 3:28:15 PM : Info:Entering Method GetUserDetails
+7/15/2024 3:35:57 PM : Info:Entering Method InsertPaymentSchedule
+7/15/2024 3:45:46 PM : Info:Entering Method GetUserDetails
+7/15/2024 4:27:04 PM : Info:Entering Method GetUserDetails
+7/15/2024 4:29:11 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:11 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:11 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:11 PM : Info:Reading payment details from the database
+7/15/2024 4:29:11 PM : Info:print list
+7/15/2024 4:29:28 PM : Info:Entering Method Print_Report
+7/15/2024 4:29:28 PM : Info:Entered try block print report action
+7/15/2024 4:29:28 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:28 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:28 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:28 PM : Info:Reading payment details from the database
+7/15/2024 4:29:28 PM : Info:print list
+7/15/2024 4:29:28 PM : Info:Generated payment details for printing
+7/15/2024 4:29:28 PM : Info:Redirecting to Index action of HomeController
+7/15/2024 4:29:29 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:29 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:29 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:29:29 PM : Info:Reading payment details from the database
+7/15/2024 4:29:29 PM : Info:print list
+7/15/2024 4:33:15 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:33:15 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:33:15 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:33:15 PM : Info:Reading payment details from the database
+7/15/2024 4:33:15 PM : Info:print list
+7/15/2024 4:34:34 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:34:34 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:34:34 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:34:34 PM : Info:Reading payment details from the database
+7/15/2024 4:34:34 PM : Info:print list
+7/15/2024 4:37:45 PM : Info:Entering Method GetUserDetails
+7/15/2024 4:38:12 PM : Info:Entering Method Print_Report
+7/15/2024 4:38:12 PM : Info:Entered try block print report action
+7/15/2024 4:38:12 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Reading payment details from the database
+7/15/2024 4:38:12 PM : Info:print list
+7/15/2024 4:38:12 PM : Info:Generated payment details for printing
+7/15/2024 4:38:12 PM : Info:Redirecting to Index action of HomeController
+7/15/2024 4:38:12 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:38:12 PM : Info:Reading payment details from the database
+7/15/2024 4:38:12 PM : Info:print list
+7/15/2024 4:41:10 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:10 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:10 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:10 PM : Info:Reading payment details from the database
+7/15/2024 4:41:10 PM : Info:print list
+7/15/2024 4:41:44 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:44 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:44 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:41:44 PM : Info:Reading payment details from the database
+7/15/2024 4:41:44 PM : Info:print list
+7/15/2024 4:42:14 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:14 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:14 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:14 PM : Info:Reading payment details from the database
+7/15/2024 4:42:14 PM : Info:print list
+7/15/2024 4:42:50 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:50 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:50 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+7/15/2024 4:42:50 PM : Info:Reading payment details from the database
+7/15/2024 4:42:50 PM : Info:print list
+7/15/2024 5:21:45 PM : Info:Entering Method GetUserDetails
+7/15/2024 7:43:21 PM : Info:Entering Method GetUserDetails

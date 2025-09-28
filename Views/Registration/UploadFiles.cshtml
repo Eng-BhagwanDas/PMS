@@ -1,0 +1,476 @@
+﻿@*<script>
+
+        var formdata = new FormData();
+        var regNumber = '@ViewBag.RegNumber';//FormData object
+        $(document).ready(function () {
+
+
+            $(document).ready(function () {
+                populateFileTypeDropdown();
+            });
+
+            // Function to populate the file type dropdown using an AJAX call
+            function populateFileTypeDropdown() {
+                $.ajax({
+                    url: '/Customer/GetFileTypes',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (custfilestypeslist) {
+                        // Populate the dropdown with file types
+                        populateFileTypesDropdown(custfilestypeslist);
+                    },
+                    error: function (errormessage) {
+                        console.log(errormessage.responseText);
+                    }
+                });
+            }
+
+            function populateFileTypesDropdown(fileTypes) {
+                var dropdown = $('#fileType');
+                dropdown.empty();
+
+                // Add default non-selectable option
+                dropdown.append($('<option>').val('').text('Select File Type').prop('disabled', true));
+
+                // Add options to the dropdown
+                fileTypes.forEach(function (item) {
+                    dropdown.append($('<option>').val(item.Cust_UploadFileId).text(item.Cust_UploadFileName));
+                });
+            }
+
+            $("#fileInput").on("change", function () {
+                var fileInput = document.getElementById('fileInput');
+                // Iterating through each files selected in fileInput
+                for (i = 0; i < fileInput.files.length; i++) {
+                    var sfilename = fileInput.files[i].name;
+                    var fileType = $('#fileType').val();
+                    let srandomid = Math.random().toString(36).substring(7);
+
+                    formdata.append(sfilename, fileInput.files[i]);
+
+                    formdata.append("fileType_" + sfilename, fileType);
+
+
+                    var markup = "<tr id='" + srandomid + "'><td>" + sfilename + "</td><td>" + fileType + "</td><td><a href='#' onclick='DeleteFile(\"" + srandomid + "\",\"" + sfilename + +
+                        "\")'><span class='glyphicon glyphicon-remove red'></span></a></td></tr>"; // Binding the file name
+                    $("#FilesList tbody").append(markup);
+
+                    console.log('formdata', formdata);
+                }
+                chkatchtbl();
+                $('#fileInput').val('');
+            });
+
+
+            $("#btnupload").click(function () {
+                formdata.append('uploadername', $('#txtuploader').val());
+                formdata.append('regNumber', regNumber);
+                $.ajax({
+                    url: '/Registration/Upload_Files',
+                    type: "POST",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formdata,
+                    async: false,
+                    success: function (result) {
+                        if (result != "") {
+                            alert(result);
+                        }
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            });
+        });
+        function DeleteFile(Fileid, FileName) {
+            formdata.delete(FileName)
+            $("#" + Fileid).remove();
+            chkatchtbl();
+        }
+        function chkatchtbl() {
+            if ($('#FilesList tr').length > 1) {
+                $("#FilesList").css("visibility", "visible");
+            } else {
+                $("#FilesList").css("visibility", "hidden");
+            }
+        }
+    </script>
+
+
+
+
+    @if (ViewBag.RegNumber != null)
+    {
+        <div>
+            <label>Registration Number:</label>
+            <input type="text" id="txtRegNumber" value="@ViewBag.RegNumber" readonly />
+        </div>
+    }
+    else
+    {
+        <div>
+            <p>No registration number available.</p>
+        </div>
+    }
+
+
+
+    <h3>Upload File(s)</h3>
+    <style>
+        .red {
+            color: red;
+        }
+    </style>
+    <form id="uploader">
+        <div class="row">
+            <div class="col-sm-6">
+                User Name : <input type="text" id="txtuploader" />
+                <br />            <br />
+                <input id="fileInput" type="file" multiple>
+                <br />            <br />
+
+
+                <div class="mb-3">
+                    <label class="col-form-label">Select File Type</label>
+                    <select class="form-control" id="fileType" required></select>
+                </div>
+
+
+
+
+                <table class="table" id="FilesList" style="visibility:hidden">
+                    <tr>
+                        <th>
+                            Attachment(s)
+                        </th>
+                        <th>
+                            FileType
+                        </th>
+                        <th>
+                            Action
+                        </th>
+                    </tr>
+                </table>
+                <input type="button" id="btnupload" value="Upload" style="float:right" />
+
+            </div>
+        </div>
+    </form>*@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Files</title>
+    <!-- Include necessary scripts and stylesheets -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            display: flex;
+            margin: 0;
+        }
+
+        /* Add zoom effect on hover */
+        img.preview-image {
+            max-width: 50px;
+            max-height: 50px;
+            transition: transform 0.2s;
+        }
+
+            img.preview-image:hover {
+                transform: scale(10);
+            }
+
+        /* Style for center-aligned form */
+        #uploader {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Style for enhanced upload button */
+        #btnupload {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+            #btnupload:hover {
+                background-color: #0056b3;
+            }
+
+        /* Add zoom effect on hover */
+        img.preview-image {
+            max-width: 50px;
+            max-height: 50px;
+            transition: transform 0.2s;
+        }
+
+            img.preview-image:hover {
+                transform: scale(10);
+            }
+    </style>
+
+
+</head>
+
+<body>
+    <br />
+    @if (ViewBag.RegNumber != null)
+    {
+        <div>
+             RegNumber :
+            <input hidden class="form-control" type="text" id="txtRegNumber" value="@ViewBag.RegNumber" readonly />
+        </div>
+    }
+    else
+    {
+        <div>
+            <p>Registration Number Not available.</p>
+        </div>
+    }
+
+    <h3>Upload File(s)</h3>
+    <style>
+        .red {
+            color: red;
+        }
+    </style>
+    <form id="uploader">
+        <div class="row">
+            <div class="col">
+
+                <br /> <br />
+                <input id="fileInput" type="file" multiple class="form-control" />
+                <br /> <br />
+                <div class="mb-3">
+                    <label class="col-form-label">Select File Type</label>
+                    <select class="form-control" id="fileType" required></select>
+                </div>
+                <table class="table" id="FilesList" style="visibility:hidden">
+                    <thead>
+                        <tr>
+                            <th>Attachment(s)</th>
+                            <th>FileType</th>
+                            <th>Preview</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <button type="button" id="btnupload" class="btn btn-primary btn-block">Upload</button>
+                <button type="button" id="btnSkip" class="btn btn-primary btn-block">Skip</button>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        var formdata = new FormData();
+        var regNumber = ('@ViewBag.RegNumber');
+        var selectedFileNames = [];
+
+        $(document).ready(function () {
+
+
+            $(document).ready(function () {
+                populateFileTypeDropdown();
+            });
+
+            // Function to populate the file type dropdown using an AJAX call
+            function populateFileTypeDropdown() {
+                $.ajax({
+                    url: '/Registration/GetFileTypes',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (regfilestypeslist) {
+                        // Populate the dropdown with file types
+                        populateFileTypesDropdown(regfilestypeslist);
+                    },
+                    error: function (errormessage) {
+                        console.log(errormessage.responseText);
+                    }
+                });
+            }
+
+            function populateFileTypesDropdown(fileTypes) {
+                var dropdown = $('#fileType');
+                dropdown.empty();
+                dropdown.append($('<option>').val('').text('Select File Type').prop('disabled', true));
+
+                fileTypes.forEach(function (item) {
+                    dropdown.append($('<option>').val(item.RegistrationUploadFile_Id).text(item.RegistrationUploadFile_Name));
+                });
+            }
+
+            $("#fileInput").on("change", function () {
+                var fileInput = document.getElementById('fileInput');
+
+                for (i = 0; i < fileInput.files.length; i++) {
+                    var sfilename = fileInput.files[i].name;
+
+                    // Check if the file name is already in the array
+                    if (selectedFileNames.indexOf(sfilename) !== -1) {
+                        //
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Cannot select the same file: ' + sfilename,
+                        });
+                        $('#fileInput').val('');
+                        return;
+                    }
+
+                    // Add the file name to the array
+                    selectedFileNames.push(sfilename);
+
+                    var fileType = $('#fileType').val();
+                    let srandomid = Math.random().toString(36).substring(7);
+
+                    formdata.append(sfilename, fileInput.files[i]);
+                    formdata.append(sfilename, fileType);
+
+                    var markup = "<tr id='" + srandomid + "'><td>" + sfilename + "</td><td>" + fileType +
+                        "</td><td><img src='' id='preview_" + srandomid + "' class='preview-image'></td><td><button type='button' class='btn btn-danger btn-sm' onclick='DeleteFile(\"" + srandomid +
+                        "\",\"" + sfilename + "\")'>Remove</button></td></tr>"; // Binding the file name
+                    $("#FilesList tbody").append(markup);
+
+                    // Show preview in the added row
+                    previewImage(fileInput.files[i], 'preview_' + srandomid);
+
+                    // Automatically select the next file type
+                    var currentFileType = $('#fileType').val();
+                    var nextFileType = getNextFileType(currentFileType);
+                    $('#fileType').val(nextFileType);
+
+                    // Disable the previous file type
+                    //$('#fileType option[value="' + currentFileType + '"]').prop('disabled', true);
+                }
+
+                chkatchtbl();
+                // Clear the input value after processing
+                $('#fileInput').val('');
+            });
+
+
+            $("#btnSkip").click(function () {
+                window.location.href = '/Registration/ListAllRegistrations';
+            });
+
+            $("#btnupload").click(function () {
+                //formdata.append('uploadername', $('#txtuploader').val());
+                formdata.append('RegNumber', regNumber);
+                $.ajax({
+                    url: '/Registration/Upload_Files',
+                    type: "POST",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formdata,
+                    async: false,
+                    success: function (result) {
+                        if (result != "") {
+                            // Use SweetAlert2 for success message
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: result,
+                            }).then(() => {
+                                // Redirect to the GetTransferList page
+                                window.location.href = '/Registration/ListAllRegistrations';
+                            });
+                        }
+                    },
+                    error: function (err) {
+                        // Use SweetAlert2 for error message
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: err.statusText,
+                        });
+                    }
+                });
+            });
+        });
+
+        function getNextFileType(currentFileType) {
+            var fileTypes = $('#fileType option:not(:disabled)').map(function () {
+                return this.value;
+            }).get();
+
+            var currentIndex = fileTypes.indexOf(currentFileType);
+
+            // If the current file type is the last one, loop back to the first one
+            var nextIndex = (currentIndex + 1) % fileTypes.length;
+
+            return fileTypes[nextIndex];
+        }
+
+
+        function DeleteFile(Fileid, FileName) {
+            // Log information for debugging
+            console.log('Before deletion:');
+            console.log('selectedFileNames:', selectedFileNames);
+            console.log('formdata.entries():', Array.from(formdata.entries()));
+
+            // Remove the filename from the array
+            var indexToRemove = selectedFileNames.indexOf(FileName);
+            if (indexToRemove !== -1) {
+                selectedFileNames.splice(indexToRemove, 1);
+            }
+
+            formdata.delete(FileName);
+            $("#" + Fileid).remove();
+            chkatchtbl();
+
+            // Log information for debugging
+            console.log('After deletion:');
+            console.log('selectedFileNames:', selectedFileNames);
+            console.log('formdata.entries():', Array.from(formdata.entries()));
+
+            // Enable and select the type associated with the removed file
+            var fileTypeKey = 'fileType_' + Fileid;
+            var removedFileType = $('#' + fileTypeKey).val();
+
+            $('#fileType option[value="' + removedFileType + '"]').prop({
+                'disabled': false,
+                'selected': true
+            });
+        }
+
+
+
+        function chkatchtbl() {
+            if ($('#FilesList tr').length > 1) {
+                $("#FilesList").css("visibility", "visible");
+            } else {
+                $("#FilesList").css("visibility", "hidden");
+            }
+        }
+
+        function previewImage(file, imgId) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                $('#' + imgId).attr('src', e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+
+</html>
+

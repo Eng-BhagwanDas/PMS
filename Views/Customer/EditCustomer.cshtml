@@ -1,0 +1,460 @@
+﻿@model Property_Management_System.Models.Customer
+
+@{
+    ViewBag.Title = "Create Customer";
+}
+
+
+<head>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+</head>
+
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    h2 {
+        color: #007bff;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .card-header {
+        background-color: #01346b;
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .next-kin-header {
+        background-color: #01346b;
+        color: #fff;
+        font-weight: bold;
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .form-control {
+        margin-bottom: 10px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+    .profile-picture img {
+        width: 100px;
+        height: 100px;
+        max-width: 100%;
+        padding-top:50px;
+        height: auto;
+        
+        transition: transform 0.3s ease-in-out;
+    }
+
+</style>
+
+<div class="container">
+    <div class="card mb-4">
+        <h3 class="card-header">New Customer</h3>
+        <div class="card-body">
+            @using (Html.BeginForm("EditCustomer", "Customer", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div>
+
+                    @Html.HiddenFor(model => model.CreatedBy, new { @class = " form-control", @Value = Session["username"], @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.CreatedBy, "", new { @class = "text-danger" })
+                </div>
+
+                <div>
+
+                    @Html.HiddenFor(model => model.Cust_ID, new { @class = " form-control", id = "Custid", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Cust_ID, "", new { @class = "text-danger" })
+                </div>
+                @*<div class="form-group">
+                @Html.Label("CreatedBy")
+                <input type="text" value=" @Session["username"]" readonly="readonly" class="form-control" />
+            </div>*@
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Cust_Fname)
+                            @Html.TextBoxFor(model => model.Cust_Fname, new { @class = "form-control", maxlength = "150" })
+                            @Html.ValidationMessageFor(model => model.Cust_Fname, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.Cust_Lname)
+                            @Html.TextBoxFor(model => model.Cust_Lname, new { @class = "form-control", maxlength = "150" })
+                            @Html.ValidationMessageFor(model => model.Cust_Lname, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4" style="display: flex; align-items: center; justify-content: center;">
+                        @Html.HiddenFor(model => model.FileName, new { @class = "form-control", id = "FileName", @readonly = "readonly" })
+                        <div id="profilePictureFrom" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                            <img src="path/to/your/image.jpg" alt="Profile Picture Not Available" style="max-width: 100px; max-height: 100px; ">
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Father_Name)
+                            @Html.TextBoxFor(model => model.Father_Name, new { @class = "form-control", maxlength = "150" })
+                            @Html.ValidationMessageFor(model => model.Father_Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Cust_CNIC)
+                            @Html.EditorFor(model => model.Cust_CNIC, new { htmlAttributes = new { @class = "form-control", maxlength = "15", placeholder = "12345-1234567-1", id = "Cust_CNIC" } })
+                            @Html.ValidationMessageFor(model => model.Cust_CNIC, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.Cust_Phone)
+                            @Html.TextBoxFor(model => model.Cust_Phone, new { @class = "form-control", maxlength = "12", placeholder = "923xx-xxxxxxx", id = "Cust_Phone" })
+                            @Html.ValidationMessageFor(model => model.Cust_Phone, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Cust_DOB, htmlAttributes: new { @class = "col-md-6l" })
+                            @Html.TextBoxFor(model => model.Cust_DOB, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.Cust_DOB, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Cust_Gender)
+                            @Html.DropDownListFor(model => model.Cust_Gender, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Male", Value = "Male" },
+                                new SelectListItem { Text = "Female", Value = "Female" },
+                                new SelectListItem { Text = "Other", Value = "Other" },
+                            }, "Select Gender", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Cust_Gender, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Cust_Email)
+                    @Html.TextBoxFor(model => model.Cust_Email, new { @class = "form-control", maxlength = "150" })
+                    @Html.ValidationMessageFor(model => model.Cust_Email, "", new { @class = "text-danger" })
+                </div>
+
+
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Cust_Address)
+                    @Html.TextAreaFor(model => model.Cust_Address, new { @class = "form-control", maxlength = "150", rows = "3" })
+                    @Html.ValidationMessageFor(model => model.Cust_Address, "", new { @class = "text-danger" })
+                </div>
+
+
+
+
+
+
+
+                <div class="next-kin-header">Next Kin Information</div>
+
+                <div class="mt-3 row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NK_Fname)
+                            @Html.TextBoxFor(model => model.NK_Fname, new { @class = "form-control", maxlength = "150" })
+                            @Html.ValidationMessageFor(model => model.NK_Fname, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NK_Lname)
+                            @Html.TextBoxFor(model => model.NK_Lname, new { @class = "form-control", maxlength = "150" })
+                            @Html.ValidationMessageFor(model => model.NK_Lname, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.NK_Relation)
+                            @Html.DropDownListFor(model => model.NK_Relation, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Parent", Value = "Parent" },
+                                new SelectListItem { Text = "Sibling", Value = "Sibling" },
+                                new SelectListItem { Text = "Spouse", Value = "Spouse" },
+                            }, "Select Relation", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.NK_Relation, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.NK_Phone)
+                            @Html.TextBoxFor(model => model.NK_Phone, new { @class = "form-control", maxlength = "12", placeholder = "923xx-xxxxxxx", id = "NK_Phone" })
+                            @Html.ValidationMessageFor(model => model.NK_Phone, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.NK_Email)
+                    @Html.TextBoxFor(model => model.NK_Email, new { @class = "form-control", maxlength = "150" })
+                    @Html.ValidationMessageFor(model => model.NK_Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.NK_CNIC)
+                    @Html.TextBoxFor(model => model.NK_CNIC, new { @class = "form-control", maxlength = "15", placeholder = "12345-1234567-1", id = "NK_CNIC" })
+                    @Html.ValidationMessageFor(model => model.NK_CNIC, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.NK_Address)
+                    @Html.TextBoxFor(model => model.NK_Address, new { @class = "form-control", maxlength = "150" })
+                    @Html.ValidationMessageFor(model => model.NK_Address, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <input class="btn btn-sm btn-outline-primary" type="submit" value="Save Customer" />
+                </div>
+            }
+        </div>
+            </div>
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<!-- Include SweetAlert2 library -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+<script>
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Array of textbox IDs for which focus and input events need to be tracked
+        var trackedTextboxes = ['Cust_Fname', 'Cust_Lname', 'Father_Name', 'Cust_Email', 'Cust_Address', 'Cust_Gender', 'Cust_DOB', 'NK_Fname', 'NK_Lname', 'NK_Email', 'NK_Address'];
+
+        // Add focus and input event listeners to the specified textboxes
+        trackedTextboxes.forEach(function (textboxId) {
+            var element = document.getElementById(textboxId);
+            if (element) {
+                element.addEventListener('focus', function () {
+                    // Change the border color to red only if the textbox has less than 3 characters
+                    if (this.value.length < 3) {
+                        this.style.borderColor = 'red';
+                    }
+                });
+
+                element.addEventListener('input', function () {
+                    // Change the border color to green when three characters are entered
+                    if (this.value.length >= 3) {
+                        this.style.borderColor = 'green';
+                    } else {
+                        // Change the border color back to red if fewer than three characters
+                        this.style.borderColor = 'red';
+                    }
+                });
+            }
+        });
+
+        // Add event listeners for CNIC and phone inputs
+        var Cust_CNIC = document.getElementById('Cust_CNIC');
+        var custPhoneInput = document.getElementById('Cust_Phone');
+        var nkCNICInput = document.getElementById('NK_CNIC');
+        var nkPhoneInput = document.getElementById('NK_Phone');
+        var Filename = $('#FileName').val();
+        var CustId = $('#Custid').val();
+        console.log('Filename : ', Filename);
+        console.log('CustId : ', CustId);
+        var profilePictureUrlFrom = '/Uploads/' + CustId + '/' + Filename;
+        console.log('profile pic : ', profilePictureUrlFrom);
+        $("#profilePictureFrom img").attr("src", profilePictureUrlFrom);
+
+        if (Cust_CNIC) {
+            Cust_CNIC.addEventListener('input', function (event) {
+                formatInput(event, this, 'CNIC');
+            });
+        }
+
+        if (custPhoneInput) {
+            custPhoneInput.addEventListener('input', function (event) {
+                formatPhoneNumber(event, this, 'phone');
+            });
+        }
+
+        if (nkCNICInput) {
+            nkCNICInput.addEventListener('input', function (event) {
+                formatInput(event, this, 'CNIC');
+            });
+        }
+
+        if (nkPhoneInput) {
+            nkPhoneInput.addEventListener('input', function (event) {
+                formatPhoneNumber(event, this, 'phone');
+            });
+        }
+
+        // Function to check if any field is empty
+        function isAnyFieldEmpty() {
+            var allInputs = document.querySelectorAll('input, select');
+            for (var i = 0; i < allInputs.length; i++) {
+                if (allInputs[i].value.trim() === '') {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Function to display SweetAlert2
+        function showSweetAlert(message) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: message,
+            });
+        }
+
+        function formatInput(event, element, type) {
+            var inputValue = element.value.replace(/-/g, ''); // Remove existing hyphens
+            var formattedValue = '';
+
+            // Limit the total input length to 15 characters for CNIC
+            // and 13 characters for phone number
+            var maxLength = (type === 'CNIC') ? 15 : 13;
+            if (inputValue.length > maxLength) {
+                inputValue = inputValue.slice(0, maxLength);
+            }
+
+            // Add hyphens in the specified format for CNIC
+            if (type === 'CNIC') {
+                for (var i = 0; i < inputValue.length; i++) {
+                    if (i === 5 || i === 12) {
+                        formattedValue += '-';
+                    }
+                    formattedValue += inputValue[i];
+                }
+            } else {
+                // Add hyphen in the specified format for phone number
+                for (var i = 0; i < inputValue.length; i++) {
+                    if (i === 4) {
+                        formattedValue += '-';
+                    }
+                    formattedValue += inputValue[i];
+                }
+            }
+
+            element.value = formattedValue;
+            updateBorderColor(element, type);
+        }
+
+        function formatPhoneNumber(event, element, type) {
+            var inputValue = element.value.replace(/-/g, ''); // Remove existing hyphens
+            var formattedValue = '';
+
+            // Limit the total input length to 12 characters for the new phone number format
+            if (inputValue.length > 12) {
+                inputValue = inputValue.slice(0, 12);
+            }
+
+            // Ensure that the input starts with "923"
+            if (inputValue.startsWith('923')) {
+                formattedValue = inputValue;
+            } else {
+                // If it doesn't start with "923," prepend it
+                formattedValue = '923' + inputValue;
+            }
+
+            element.value = formattedValue;
+            updateBorderColor(element, type);
+        }
+
+
+
+        function updateBorderColor(element, type) {
+            // Check if the input follows the correct format
+            var isValidFormat = false;
+
+            if (type === 'CNIC') {
+                isValidFormat = element.value.match(/^\d{5}-\d{7}-\d{1}$/);
+            } else if (type === 'phone') {
+                // Check if the phone number matches the format "923xxxxxxxxx" (without hyphens)
+                isValidFormat = element.value.match(/^923\d{9}$/);
+            }
+
+            // Update border color based on the format
+            if (isValidFormat) {
+                element.style.borderColor = 'green';
+            } else {
+                element.style.borderColor = 'red';
+            }
+        }
+
+        // Add submit event listener to the form
+        var form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function (event) {
+                if (isAnyFieldEmpty()) {
+                    event.preventDefault(); // Prevent form submission
+                    showSweetAlert('Please fill in all fields.');
+                }
+            });
+        }
+    });
+
+
+
+
+</script>
+
+

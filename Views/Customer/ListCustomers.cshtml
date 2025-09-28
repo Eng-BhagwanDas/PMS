@@ -1,0 +1,131 @@
+﻿@model List<Property_Management_System.Models.Customer>
+
+@{
+    ViewBag.Title = "List Customers";
+}
+
+
+<!-- jQuery -->
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+
+<!-- DataTables JavaScript -->
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js" defer></script>
+
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+    }
+
+    .thead-dark {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #138496;
+        }
+
+    /* DataTables styles */
+    #customersTable_filter {
+        display: none;
+    }
+
+    #customersTable_length {
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center mb-4">List of Customers</h2>
+    <div class="input-group mb-3">
+        <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+    </div>
+    <div class="table-responsive">
+        <table id="customersTable" class="table table-striped">
+            <thead style="background-color: #01346b; color: #fff; ">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>CNIC</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tab">
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.Cust_ID</td>
+                        <td>@customer.Name</td>
+                        <td>@customer.Cust_CNIC</td>
+                        <td>@customer.Cust_Email</td>
+                        <td>@customer.Cust_Address</td>
+                        <td>
+                            <div class="btn-group " role="group">
+                                <a href="@Url.Action("EditCustomer", "Customer", new { id = customer.Cust_ID })" class="btn btn-info btn-sm mr-1">Details</a>
+                                <a href="@Url.Action("Attachments", "Customer", new { custId = customer.Cust_ID })" class="btn btn-success btn-sm">Attachments</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        if (typeof $.fn.DataTable === 'undefined') {
+            console.error("DataTables not loaded");
+        } else {
+            $('#customersTable').DataTable({
+                "paging": true,
+                "pageLength": 10,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true
+            });
+        }
+
+        $('#search').keyup(function () {
+            if (typeof $.fn.DataTable !== 'undefined') {
+                $('#customersTable').DataTable().search($(this).val()).draw();
+            }
+        });
+    });
+
+    function viewAttachments(customerId) {
+
+        console.log('View Attachments for Customer ID: ' + customerId);
+    }
+</script>
+
+

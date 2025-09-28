@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFund</title>
+    <link rel="stylesheet" href="path/to/your/css/styles.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+
+    <style>
+
+        .payment-type-type1 {
+            color: #3498db;
+            font-weight: bold;
+            /* Blue */
+        }
+
+        .payment-type-type2 {
+            color: #0c9997;
+            font-weight: bold;
+            /* Red */
+        }
+
+        .payment-type-type3 {
+            color: #2ecc71;
+            font-weight: bold;
+            /* Green */
+        }
+
+
+        .amount-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 0 5px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+
+        .total-amount-tag {
+            background-color: #3498db; /* Blue color */
+            color: #fff; /* White text */
+        }
+
+        .remaining-amount-tag {
+            background-color: #e74c3c; /* Red color */
+            color: #fff; /* White text */
+        }
+
+        .paid-amount-tag {
+            background-color: #2ecc71; /* Green color */
+            color: #fff; /* White text */
+        }
+    </style>
+
+
+
+
+</head>
+<body>
+    <div class="container">
+        <h2>ReFund </h2>
+
+        <div class="d-flex justify-content-between mb-3">
+
+
+
+            @*<div>
+
+                    <span id="totalamount" class="amount-tag total-amount-tag" readonly></span>
+                </div>
+
+
+                <div>
+
+                    <span id="remainingamount" class="amount-tag remaining-amount-tag" readonly></span>
+                </div>*@
+
+            <div>
+
+                <span id="totalpaidamount" class="amount-tag paid-amount-tag" readonly></span>
+            </div>
+        </div>
+
+        <form id="paymentForm">
+
+
+            <div class="form-group">
+                <label for="RegNumber" class="col-form-label">Reg Number</label>
+                <input readonly value="@ViewBag.RegNumber" class="form-control" id="RegNumber" name="RegNumber">
+
+            </div>
+
+            <div class="form-group">
+                <label for="Project_Id" class="col-form-label">Project Id</label>
+                <input readonly value="" class="form-control" id="Project_Id" name="Project_Id">
+
+            </div>
+
+
+            <div class="form-group">
+                <label for="Inventory_Id" class="col-form-label">Inventory Id</label>
+                <input readonly value="" class="form-control" id="inventory_Id" name="inventory_Id">
+
+            </div>
+
+            <div class="form-group">
+                <label for="Cust_ID" class="col-form-label">CustomerId</label>
+                <input readonly value="" class="form-control" id="Cust_ID" name="Cust_Id">
+
+            </div>
+
+            <div class="form-group">
+                <label for="Name" class="col-form-label">Customer Name</label>
+                <input readonly value="" class="form-control" id="existing_custname" name="existing_custname">
+
+            </div>
+
+            <div class="form-group">
+                <label for="refundPercentage">Refund Percentage</label>
+                <select class="form-control" id="refundPercentage" name="refundPercentage">
+                    <option value="0.0">0%</option>
+                    <option value="0.1">10%</option>
+                    <option value="0.15">15%</option>
+                    <option value="0.2">20%</option>
+                    <option value="0.25">25%</option>
+                    <option value="0.3">30%</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="amount">Refund Fee</label>
+                <input readonly type="number" class="form-control" id="refund_fee" name="refund_fee" required />
+            </div>
+
+            <div class="form-group">
+                <label for="refundAmount">Refund Amount</label>
+                <input readonly type="text" class="form-control" id="refundAmount" name="refundAmount" />
+            </div>
+
+
+            <div class="form-group">
+                <label for="dueDate">Refund Date</label>
+                <input type="date" class="form-control" id="refund_Date" name="refund_Date" required />
+            </div>
+
+            <script>
+                $(document).ready(function () {
+                    // Get the current date in the format "yyyy-MM-dd"
+                    var currentDate = new Date().toISOString().split('T')[0];
+
+                    // Set the max attribute of the date input
+                    $('#refund_Date').attr('max', currentDate);
+                });
+            </script>
+
+
+
+            <button type="button" onclick="RefundInventory()" class="btn btn-primary">ReFund</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+        $.getScript("https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js", function () {
+        var regNumber = $('#RegNumber').val();
+        var requestData = { regNumber: regNumber };
+            console.log('regnumber : ', regNumber);
+
+            var currentDate = new Date().toISOString().split('T')[0];
+
+            // Set the max attribute of the date input
+            $('#refund_Date').val(currentDate).attr('max', currentDate);
+
+        // Function to calculate refund based on percentage
+        function calculateRefund(totalpaidAmount) {
+        var selectedPercentage = parseFloat($('#refundPercentage').val());
+        var refundFee = Math.round(selectedPercentage * totalpaidAmount);
+        var reversePercentage = 1 - selectedPercentage;
+        var refundAmount = Math.round(reversePercentage * totalpaidAmount);
+
+        $('#refund_fee').val(refundFee);
+        $('#refundAmount').val(refundAmount);
+        }
+
+            $('#refundPercentage').change(function () {
+                fetchTotalPaidAmount(); // Fetch total paid amount again on change
+            });
+        // Retrieve information for RegNumber
+        $.ajax({
+        url: '@Url.Action("ReteriveInformationForRegNumber", "Refund")',
+        type: 'POST',
+        data: requestData,
+        dataType: 'json',
+        success: function (infoRegNumber_Refund) {
+        console.log('Information retrieved successfully:', infoRegNumber_Refund);
+
+        // Populate existing customer information
+        $('#existing_custname').val(infoRegNumber_Refund.Name);
+        $('#Cust_ID').val(infoRegNumber_Refund.Cust_ID);
+        $('#Project_Id').val(infoRegNumber_Refund.Project_Id);
+        $('#inventory_Id').val(infoRegNumber_Refund.Inventory_Id);
+
+        // Set custId after the information is retrieved
+        var custId = $('#Cust_ID').val();
+        var updatedRequestData = { regNumber: regNumber, custId: custId };
+        console.log('regnumber : ', regNumber);
+        console.log('cust_ID : ', custId);
+
+        // Fetch total paid amount
+        fetchTotalPaidAmount(); // Fetch total paid amount on page load
+        },
+        error: function (xhr, status, error) {
+        console.error('Error retrieving information for regNumber:', error);
+        }
+        });
+
+        function fetchTotalPaidAmount() {
+                        var updatedRequestData = { regNumber: regNumber, custId: $('#Cust_ID').val() };
+                        $.ajax({
+                        url: '@Url.Action("GetPaidAmountForRegNumber", "Refund")',
+                        type: 'POST',
+                        data: updatedRequestData,
+                        success: function (totalpaidAmount) {
+                        console.log('Total Amount to be Paid:', totalpaidAmount);
+                        if (totalpaidAmount !== null && totalpaidAmount !== undefined) {
+                        console.log('Setting total Amount value:', totalpaidAmount);
+                        $('#totalpaidamount').text('Paid Amount: ' + totalpaidAmount);
+                        calculateRefund(totalpaidAmount); // Call calculateRefund with updated totalpaidAmount
+                        } else {
+                        console.log('Invalid response from server.');
+                        }
+                        },
+                        error: function (xhr, status, error) {
+                        console.log('Error fetching total amount paid:', error);
+                        }
+                 });
+                }
+            });
+        });
+
+        var createdBy = "@Session["username"]";
+
+        function RefundInventory() {
+        var regNumber = $('#RegNumber').val();
+        var custid = $('#Cust_ID').val();
+        var inventoryid = $('#inventory_Id').val();
+        var projectId = $('#Project_Id').val();
+        var refundfee = $('#refund_fee').val();
+            var refundamount = $('#refundAmount').val();
+        var refundDate = $('#refund_Date').val();
+
+            // Validate the required fields
+        if (!regNumber || !projectId || !custid || !inventoryid || !refundfee || !refundDate || !refundamount) {
+        alert('Please fill in all required fields.');
+        return;
+        }
+
+        // Prepare data for the AJAX request
+        var refundInventory = {
+        RegNumber: regNumber,
+        Cust_ID: custid,
+        Inventory_Id: inventoryid,
+        Project_Id: projectId,
+        Refund_Amount: refundamount,
+        Refund_Fee: refundfee,
+        Refund_Date: refundDate,
+        Refunded_By: createdBy
+        };
+
+        console.log('ReFundInnvetoryData', refundInventory);
+
+                // Send the AJAX request to submit the payment
+                $.ajax({
+                    url: '/Refund/ReFundInventory',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: refundInventory,
+                        success: function (response) {
+                        if (response && response.success) {
+                        var successMessage = "ReFund Successful!";
+                        Swal.fire({
+                        icon: 'success',
+                        title: successMessage,
+                        showConfirmButton: true,
+                        timer: 3000
+                        }).then(function () {
+                            // Redirect to ListAllRegistration page
+                            window.location.href = '/Refund/GetReFundList';
+                        });
+                }
+                else
+                    {
+                       var errorMessage = "Failed to Refund Inventory. Please try again.";
+                        Swal.fire({
+                        icon: 'error',
+                        title: errorMessage,
+                        showConfirmButton: true,
+                        timer: 3000
+                        });
+                        }
+                        },
+                        error: function (xhr, status, error) {
+                        alert('Error submitting payment: ' + error);
+                        }
+                });
+        }
+    </script>
+
+
+
+
+</body>
+
+
+</html>

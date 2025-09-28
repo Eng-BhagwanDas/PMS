@@ -1,0 +1,354 @@
+﻿@model List<Property_Management_System.Models.Registration>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-RLgK2DFuiD2F2Qr+9EB1Bwx/E9fHUpGBtojrluJpz77A7I5QR8JwRvtsd1laVsEkW+UcylESfIGgFYQbES8wTQ==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <!-- jQuery -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+
+    <!-- DataTables JavaScript -->
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js" defer></script>
+
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 50px;
+            overflow-x: auto;
+        }
+
+        .h2 {
+            color: #007bff;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+
+        .thead-dark {
+            background-color: #138496;
+            color: #fff;
+        }
+
+        /* Customize button styles */
+        .btn-icon {
+            font-size: 14px; /* Adjust icon size */
+            margin-right: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+            position: relative;
+            display: inline-block;
+        }
+
+            .btn-icon[title]:hover:after {
+                content: attr(title);
+                color: #fff;
+                padding: 8px;
+                border-radius: 4px;
+                position: absolute;
+                z-index: 1;
+                bottom: 125%;
+                left: 50%;
+                transform: translateX(-50%) translateY(-5px);
+                white-space: nowrap;
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                font-family: 'Roboto', sans-serif;
+            }
+
+        .btn-payment[title]:hover:after {
+            background-color: #28a745;
+        }
+
+        .btn-edit[title]:hover:after {
+            background-color: #007bff;
+        }
+
+        .btn-attachments[title]:hover:after {
+            background-color: #17a2b8;
+        }
+
+        .btn-transfer[title]:hover:after {
+            background-color: #ff5733;
+        }
+
+        .btn-refund[title]:hover:after {
+            background-color: #dc3545;
+        }
+
+        .btn-icon[title]:hover:after {
+            opacity: 1;
+        }
+
+        .btn-payment,
+        .btn-edit,
+        .btn-attachments,
+        .btn-transfer,
+        .btn-refund {
+            font-size: 14px;
+            padding: 8px;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .btn-payment {
+            background-color: #28a745; /* Green color for payment button */
+        }
+
+        .btn-edit {
+            background-color: #007bff; /* Blue color for edit button */
+        }
+
+        .btn-attachments {
+            background-color: #17a2b8; /* Aqua color for attachments button */
+        }
+
+        .btn-transfer {
+            background-color: #ff5733; /* A different color for transfer button */
+        }
+
+        .btn-refund {
+            background-color: #dc3545; /* Red color for refund button */
+        }
+
+            .btn-payment:hover,
+            .btn-edit:hover,
+            .btn-attachments:hover,
+            .btn-transfer:hover,
+            .btn-refund:hover {
+                transform: translateY(-2px);
+            }
+
+        /* DataTables styles */
+        #regTable_filter {
+            display: none;
+        }
+
+        #regTable_length {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Registration's List</h2>
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label for="projectDropdown" class="form-label">Select Project:</label>
+                <select class="form-control" id="projectDropdown"></select>
+            </div>
+        </div>
+
+        <div class="input-group mb-3">
+            <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+        </div>
+        <table id="regTable" style="border-radius: 8px;" class="table table-bordered">
+            <thead style="background-color: #01346b; color: #fff; ">
+                <tr>
+                    <th>Reg Id</th>
+                    <th>Registration Number</th>
+                    <th>Application Number</th>
+
+                    <th>Customer</th>
+                    <th>Inventory ID</th>
+                    <th>Description</th>
+                    <th>Registration Date</th>
+                    <th>Action</th>
+                    <th>Transfer</th>
+                </tr>
+            </thead>
+            <tbody id="tab">
+                @*@foreach (var registration in Model)
+                    {
+                        <tr>
+                            <td>@registration.Reg_Id</td>
+                            <td>@registration.RegNumber</td>
+                            <td>@(registration.AppNumber ?? "-----")</td>
+
+                            <td>@registration.Name</td>
+                            <td>@registration.Inventory_ID</td>
+                            <td>@registration.Description</td>
+                            <td>@registration.Reg_date.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <div class="d-flex">
+                                    <i class="far fa-credit-card btn-icon btn-payment" title="Payment" onclick="location.href='@Url.Action("PaymentForSpecificRegistration", "PaymentHistory", new { regNumber = registration.RegNumber })'"></i>
+                                    <i class="fas fa-edit btn-icon btn-edit" title="Edit" onclick="location.href='@Url.Action("EditRegistration", "Registration", new { RegNumber = registration.RegNumber })'"></i>
+                                    <a href="@Url.Action("Attachments", "Registration", new { Id = registration.RegNumber })" class="fas fa-paperclip btn-icon btn-attachments" title="Attachments"></a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex">
+                                    <i class="fas fa-exchange-alt btn-icon btn-transfer" title="Transfer" onclick="transferRegistration('@registration.RegNumber')"></i>
+                                    <i class="fas fa-undo btn-icon btn-refund" title="Refund" onclick="refundAmountAndCancelRegistration('@registration.RegNumber')"></i>
+                                </div>
+                            </td>
+                        </tr>
+                    }*@
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+    $(document).ready(function () {
+
+        
+
+        $.ajax({
+            url: '@Url.Action("GetProjectsList", "Inventory")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (projects) {
+                populateProjectDropdown(projects);
+            },
+            error: function (errormessage) {
+                console.log(errormessage.responseText);
+            }
+        });
+
+        function populateProjectDropdown(projects) {
+            var projectDropdown = $('#projectDropdown');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project'));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+
+            // Add an event handler for the project dropdown
+            projectDropdown.change(function () {
+                var selectedProjectId = $(this).val();
+                console.log('Selected Project ID:', selectedProjectId);
+
+                // Make an AJAX request to the server to get inventory data based on the selected project
+                $.ajax({
+                    url: '@Url.Action("GetRegisterationByProject", "Registration")',
+                    type: 'GET',
+                    dataType: 'json',
+                    data: { projectId: selectedProjectId },
+                    success: function (registrationList) {
+                        // Update the table with the new inventory data
+                        updateRegistrationTable(registrationList);
+                    },
+                    error: function (errormessage) {
+                        console.log(errormessage.responseText);
+                    }
+                });
+            });
+        }
+
+        if (typeof $.fn.DataTable === 'undefined') {
+            console.error("DataTables not loaded");
+        } else {
+            $('#regTable').DataTable({
+                "paging": true,
+                "pageLength": 10,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true
+            });
+        }
+
+        // Event handler for search input
+        $('#search').keyup(function () {
+            if (typeof $.fn.DataTable !== 'undefined') {
+                $('#regTable').DataTable().search($(this).val()).draw();
+            }
+        });
+
+        function updateRegistrationTable(registrationList) {
+            var table = $('#regTable').DataTable();
+
+            // Clear the existing rows from the table
+            table.clear();
+
+           
+                $.each(registrationList, function (index, registration) {
+                    // Convert the timestamp to a Date object
+                    var date = new Date(parseInt(registration.Reg_date.substr(6)));
+
+                    // Format the date as desired without spaces
+                    var formattedDate = date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: '2-digit'
+                    }).replace(/ /g, '');
+                    var row = $('<tr>').append(
+                        $('<td>').text(registration.Reg_Id),
+                        $('<td>').text(registration.RegNumber),
+                        $('<td>').text(registration.AppNumber || '-----'),
+                        $('<td>').text(registration.Name),
+                        $('<td>').text(registration.Inventory_ID),
+                        $('<td>').text(registration.Description),
+                        $('<td>').text(formattedDate), // Use the formatted date
+                        $('<td>').append(
+                            $('<div>').addClass('d-flex').append(
+                                $('<i>').addClass('far fa-credit-card btn-icon btn-payment').attr('title', 'Payment').on('click', function () {
+                                    location.href = '@Url.Action("PaymentForSpecificRegistration", "PaymentHistory")?regNumber=' + registration.RegNumber;
+                                }),
+                                $('<i>').addClass('fas fa-edit btn-icon btn-edit').attr('title', 'Edit').on('click', function () {
+                                    location.href = '@Url.Action("EditRegistration", "Registration")?RegNumber=' + registration.RegNumber;
+                                }),
+                                $('<a>').addClass('fas fa-paperclip btn-icon btn-attachments').attr('href', '@Url.Action("Attachments", "Registration")' + '?Id=' + registration.RegNumber).attr('title', 'Attachments')
+                            )
+                        ),
+                        $('<td>').append(
+                            $('<div>').addClass('d-flex').append(
+
+                                $('<i>').addClass('fas fa-undo btn-icon btn-refund').attr('title', 'Refund').on('click', function () {
+                                    refundAmountAndCancelRegistration(registration.RegNumber);
+                                }),
+                                $('<i>').addClass('fas fa-exchange-alt btn-icon btn-transfer').attr('title', 'Transfer').on('click', function () {
+                                    transferRegistration(registration.RegNumber);
+                                })
+                                
+                            )
+                        )
+                    );
+
+                    table.row.add(row); 
+                });
+            
+            table.draw();
+        }
+
+        function transferRegistration(regNumber) {
+            window.location.href = '/Transfer/TransferInventory?regNumber=' + regNumber;
+        }
+
+        function refundAmountAndCancelRegistration(regNumber) {
+            window.location.href = '/Refund/RefundInventory?regNumber=' + regNumber;
+        }
+    });
+    </script>
+
+</body>
+</html>

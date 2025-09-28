@@ -1,0 +1,88 @@
+19/02/2024 14:54:59 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:54:59 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:54:59 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:54:59 : Info:Reading payment details from the database
+19/02/2024 14:54:59 : Info:print list
+19/02/2024 14:55:21 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:55:21 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:55:21 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:55:21 : Info:Reading payment details from the database
+19/02/2024 14:55:21 : Info:print list
+19/02/2024 14:56:57 : Info:Entering Method Print_Challan
+19/02/2024 14:56:57 : Info:Entered try block print challan action
+19/02/2024 14:56:57 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Reading payment details from the database
+19/02/2024 14:56:57 : Info:print list
+19/02/2024 14:56:57 : Info:Generated payment details for printing challan
+19/02/2024 14:56:57 : Info:Redirecting to Index action of HomeController
+19/02/2024 14:56:57 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:56:57 : Info:Reading payment details from the database
+19/02/2024 14:56:57 : Info:print list
+19/02/2024 14:57:19 : Info:Entering Method Print_Report
+19/02/2024 14:57:19 : Info:Entered try block print report action
+19/02/2024 14:57:19 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Reading payment details from the database
+19/02/2024 14:57:19 : Info:print list
+19/02/2024 14:57:19 : Info:Generated payment details for printing
+19/02/2024 14:57:19 : Info:Redirecting to Index action of HomeController
+19/02/2024 14:57:19 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 14:57:19 : Info:Reading payment details from the database
+19/02/2024 14:57:19 : Info:print list
+19/02/2024 14:57:34 : Info:Entering Method Print_Challan
+19/02/2024 14:57:34 : Info:Entered try block print challan action
+19/02/2024 14:57:34 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:34 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:34 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:34 : Info:Reading payment details from the database
+19/02/2024 14:57:35 : Info:print list
+19/02/2024 14:57:35 : Info:Generated payment details for printing challan
+19/02/2024 14:57:35 : Info:Redirecting to Index action of HomeController
+19/02/2024 14:57:35 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:35 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:35 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:35 : Info:Reading payment details from the database
+19/02/2024 14:57:35 : Info:print list
+19/02/2024 14:57:51 : Info:Entering Method Print_Challan
+19/02/2024 14:57:51 : Info:Entered try block print challan action
+19/02/2024 14:57:51 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Reading payment details from the database
+19/02/2024 14:57:51 : Info:print list
+19/02/2024 14:57:51 : Info:Generated payment details for printing challan
+19/02/2024 14:57:51 : Info:Redirecting to Index action of HomeController
+19/02/2024 14:57:51 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:57:51 : Info:Reading payment details from the database
+19/02/2024 14:57:51 : Info:print list
+19/02/2024 14:58:20 : Info:Entering Method Print_Challan
+19/02/2024 14:58:20 : Info:Entered try block print challan action
+19/02/2024 14:58:20 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Reading payment details from the database
+19/02/2024 14:58:20 : Info:print list
+19/02/2024 14:58:20 : Info:Generated payment details for printing challan
+19/02/2024 14:58:20 : Info:Redirecting to Index action of HomeController
+19/02/2024 14:58:20 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+19/02/2024 14:58:20 : Info:Reading payment details from the database
+19/02/2024 14:58:20 : Info:print list
+19/02/2024 15:04:57 : Info:Entering Method GetUserDetails
+19/02/2024 15:14:25 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 15:14:25 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 15:14:25 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+19/02/2024 15:14:26 : Info:Reading payment details from the database
+19/02/2024 15:14:26 : Info:print list
+19/02/2024 15:23:22 : Info:Entering Method GetUserDetails
+19/02/2024 15:29:07 : Info:Entering Method GetUserDetails

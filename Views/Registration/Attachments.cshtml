@@ -1,0 +1,343 @@
+﻿
+@model List<Property_Management_System.Models.Registration>
+
+@{
+   
+    ViewBag.Title = "Attachments";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+    }
+
+    .thead-dark {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #138496;
+        }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+        .btn-warning:hover {
+            background-color: #d39e00;
+            border-color: #d39e00;
+        }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #218838;
+        }
+    .image-preview {
+        position: relative;
+        max-width: 40px;
+        overflow: hidden;
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+    }   
+
+    .image-preview:hover {
+        transform: scale(5);
+        z-index: 2;
+    }
+
+    .zoomable-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .disabled-option {
+        color: #868e96;
+    }
+</style>
+
+<div>
+        <input hidden id="txtRegNumber" value="@ViewBag.RegNumber"/>
+    </div>
+
+<div class="container">
+    <h2 class="text-center mb-4">Attachments</h2>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead style="background-color: #01346b; color: #fff; ">
+                <tr>
+                    <th>File ID</th>
+                    <th>RegNumber</th>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>Preview</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var attachment in Model)
+                {
+                <tr>
+                    <td>@attachment.UploadFileId</td>
+                    <td>@attachment.RegNumber</td>
+                    <td>@attachment.FileName</td>
+                    <td>@attachment.FileType</td>
+                    <td>
+                        <div id="image_PreviewReg" class="image-preview">
+                            <img src="/RegistrationUploads/@attachment.RegNumber/@attachment.FileName" alt="Preview Image" class="zoomable-image" />
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="btn-group " role="group">
+                            <a href="@Url.Action("Download", "Registration", new { fileId = attachment.UploadFileId })" class="btn btn-info btn-sm mr-1">Download</a>
+                            <button class="btn btn-warning btn-sm" data-toggle="modal" data-target="#updateModal_@attachment.UploadFileId">Update</button>
+                        </div>
+                    </td>
+                </tr>
+
+                    <!-- Modal for Update Form -->
+                    <div class="modal fade" id="updateModal_@attachment.UploadFileId" tabindex="-1" role="dialog" aria-labelledby="updateModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="updateModalLabel">Update File</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <input type="file" id="fileInput_@attachment.UploadFileId" />
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-success" onclick="updateFile(@attachment.UploadFileId)">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </tbody>
+        </table>
+    </div>
+    <!-- "Add New File" Button -->
+    <div class="text-center mt-4">
+        <button class="btn btn-success" data-toggle="modal" data-target="#addNewFileModal">Add New File</button>
+    </div>
+
+</div>
+<!-- Modal for Add New File Form -->
+<div class="modal fade" id="addNewFileModal" tabindex="-1" role="dialog" aria-labelledby="addNewFileModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addNewFileModalLabel">Add New File</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- file input for adding a new file -->
+                <input type="file" id="newFileInput" />
+
+                <!-- Type dropdown for selecting file type -->
+                <div class="mb-3">
+                    <label class="col-form-label">Select File Type</label>
+                    <select class="form-control" id="newFileType" required></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" onclick="addNewFile()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert2 Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+    $(document).ready(function () {
+        populateNewFileTypeDropdown();
+    });
+
+    // Call the function to populate the type dropdown when the modal is shown
+    $('#addNewFileModal').on('shown.bs.modal', function () {
+
+        populateNewFileTypeDropdown();
+    });
+
+
+    // Function to populate the file type dropdown using an AJAX call
+    function populateNewFileTypeDropdown() {
+        $.ajax({
+            url: '/Registration/GetFileTypes',
+            type: 'GET',
+            dataType: 'json',
+            success: function (custfilestypeslist) {
+                // Populate the dropdown with file types
+                var dropdown = $('#newFileType');
+                dropdown.empty();
+                dropdown.append($('<option>').val('').text('Select File Type').prop('disabled', true));
+
+                custfilestypeslist.forEach(function (item) {
+                    // Check if the file type is already added to the table
+                    var isAdded = $('.table td:contains("' + item.RegistrationUploadFile_Name + '")').length > 0;
+
+                    // Add the file type to the dropdown and disable it if already added
+                    var option = $('<option>').val(item.RegistrationUploadFile_Id).text(item.RegistrationUploadFile_Name);
+                    if (isAdded) {
+                        option.addClass('disabled-option');
+                        option.prop('disabled', true);
+                    }
+                    dropdown.append(option);
+                });
+            },
+            error: function (errormessage) {
+                console.log(errormessage.responseText);
+            }
+        });
+    }
+
+
+
+
+
+    function updateFile(fileId) {
+        var fileInput = document.getElementById('fileInput_' + fileId);
+        var formData = new FormData();
+        formData.append('fileId', fileId);
+        formData.append('file', fileInput.files[0]);
+
+        $.ajax({
+            url: '/Registration/UpdateFile',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (result) {
+                if (result.success) {
+                    // Display success alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'File updated successfully!',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        // Reload the page or update the attachments list
+                        location.reload();
+                    });
+                } else {
+                    // Display error alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Error!',
+                        text: result.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (error) {
+                // Display error alert using SweetAlert2
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'An error occurred while updating the file.',
+                    icon: 'error',
+                    confirmButtonText: 'OK'
+                });
+            }
+        });
+    }
+
+    function addNewFile() {
+        console.log('Save button clicked.');
+
+        var fileInput = document.getElementById('newFileInput');
+        var fileTypeDropdown = document.getElementById('newFileType');
+
+        // Check if a file is selected
+        if (fileInput.files.length === 0) {
+            // Display an error message or handle the case where no file is selected
+            console.log('No file selected.');
+            return;
+        }
+
+        // Check if a file type is selected
+        var selectedFileType = fileTypeDropdown.value;
+        if (!selectedFileType) {
+            // Display an error message or handle the case where no file type is selected
+            console.log('No file type selected.');
+            return;
+        }
+
+        // Create FormData object
+        var formData = new FormData();
+
+        // Append file data
+        formData.append('file', fileInput.files[0]);
+
+        // Append additional data
+        formData.append('fileType', selectedFileType);
+        formData.append('RegNumber', document.getElementById('txtRegNumber').value);
+
+        console.log('formdata', formData);
+
+        $.ajax({
+            url: '/Registration/Upload_NewFiles',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (result) {
+                if (result != "") {
+                    // Use SweetAlert2 for success message
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: result,
+                    }).then(() => {
+                        // Reload the page
+                        location.reload();
+                    });
+                }
+            },
+            error: function (err) {
+                // Use SweetAlert2 for error message
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: err.statusText,
+                });
+            }
+        });
+    }
+
+
+</script>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="TransferDataSet" targetNamespace="http://tempuri.org/TransferDataSet.xsd" xmlns:mstns="http://tempuri.org/TransferDataSet.xsd" xmlns="http://tempuri.org/TransferDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="TransferDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="TransferDataSet" msprop:Generator_DataSetName="TransferDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DTTransfer" msprop:Generator_RowEvHandlerName="DTTransferRowChangeEventHandler" msprop:Generator_RowDeletedName="DTTransferRowDeleted" msprop:Generator_RowDeletingName="DTTransferRowDeleting" msprop:Generator_RowEvArgName="DTTransferRowChangeEvent" msprop:Generator_TablePropName="DTTransfer" msprop:Generator_RowChangedName="DTTransferRowChanged" msprop:Generator_RowChangingName="DTTransferRowChanging" msprop:Generator_TableClassName="DTTransferDataTable" msprop:Generator_RowClassName="DTTransferRow" msprop:Generator_TableVarName="tableDTTransfer" msprop:Generator_UserTableName="DTTransfer">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Transfer_Id" msprop:Generator_ColumnPropNameInRow="Transfer_Id" msprop:Generator_ColumnPropNameInTable="Transfer_IdColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_Id" msprop:Generator_UserColumnName="Transfer_Id" type="xs:string" minOccurs="0" />
+              <xs:element name="RegNumber" msprop:Generator_ColumnPropNameInRow="RegNumber" msprop:Generator_ColumnPropNameInTable="RegNumberColumn" msprop:Generator_ColumnVarNameInTable="columnRegNumber" msprop:Generator_UserColumnName="RegNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_From" msprop:Generator_ColumnPropNameInRow="Transfer_From" msprop:Generator_ColumnPropNameInTable="Transfer_FromColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_From" msprop:Generator_UserColumnName="Transfer_From" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_To" msprop:Generator_ColumnPropNameInRow="Transfer_To" msprop:Generator_ColumnPropNameInTable="Transfer_ToColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_To" msprop:Generator_UserColumnName="Transfer_To" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_From_Name" msprop:Generator_ColumnPropNameInRow="Transfer_From_Name" msprop:Generator_ColumnPropNameInTable="Transfer_From_NameColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_From_Name" msprop:Generator_UserColumnName="Transfer_From_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_To_Name" msprop:Generator_ColumnPropNameInRow="Transfer_To_Name" msprop:Generator_ColumnPropNameInTable="Transfer_To_NameColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_To_Name" msprop:Generator_UserColumnName="Transfer_To_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_Fee" msprop:Generator_ColumnPropNameInRow="Transfer_Fee" msprop:Generator_ColumnPropNameInTable="Transfer_FeeColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_Fee" msprop:Generator_UserColumnName="Transfer_Fee" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_Date" msprop:Generator_ColumnPropNameInRow="Transfer_Date" msprop:Generator_ColumnPropNameInTable="Transfer_DateColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_Date" msprop:Generator_UserColumnName="Transfer_Date" type="xs:string" minOccurs="0" />
+              <xs:element name="Project_Name" msprop:Generator_ColumnPropNameInRow="Project_Name" msprop:Generator_ColumnPropNameInTable="Project_NameColumn" msprop:Generator_ColumnVarNameInTable="columnProject_Name" msprop:Generator_UserColumnName="Project_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfered_By" msprop:Generator_ColumnPropNameInRow="Transfered_By" msprop:Generator_ColumnPropNameInTable="Transfered_ByColumn" msprop:Generator_ColumnVarNameInTable="columnTransfered_By" msprop:Generator_UserColumnName="Transfered_By" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_From_Profile_Path" msprop:Generator_ColumnPropNameInRow="Transfer_From_Profile_Path" msprop:Generator_ColumnPropNameInTable="Transfer_From_Profile_PathColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_From_Profile_Path" msprop:Generator_UserColumnName="Transfer_From_Profile_Path" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_From_Profile_Name" msprop:Generator_ColumnPropNameInRow="Transfer_From_Profile_Name" msprop:Generator_ColumnPropNameInTable="Transfer_From_Profile_NameColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_From_Profile_Name" msprop:Generator_UserColumnName="Transfer_From_Profile_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_To_Profile_Name" msprop:Generator_ColumnPropNameInRow="Transfer_To_Profile_Name" msprop:Generator_ColumnPropNameInTable="Transfer_To_Profile_NameColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_To_Profile_Name" msprop:Generator_UserColumnName="Transfer_To_Profile_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Transfer_To_Profile_Path" msprop:Generator_ColumnPropNameInRow="Transfer_To_Profile_Path" msprop:Generator_ColumnPropNameInTable="Transfer_To_Profile_PathColumn" msprop:Generator_ColumnVarNameInTable="columnTransfer_To_Profile_Path" msprop:Generator_UserColumnName="Transfer_To_Profile_Path" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

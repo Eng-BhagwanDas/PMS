@@ -1,0 +1,62 @@
+23/11/2023 16:32:32 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 16:32:32 : Info:Entering Method GetUserDetails
+23/11/2023 16:33:57 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 16:33:57 : Info:Entering Method GetUserDetails
+23/11/2023 16:44:33 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 16:44:33 : Info:Entering Method GetUserDetails
+23/11/2023 16:49:27 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 16:49:27 : Info:Entering Method GetUserDetails
+23/11/2023 17:30:19 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 17:30:20 : Info:Entering Method GetUserDetails
+23/11/2023 17:37:07 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 17:37:07 : Info:Entering Method GetUserDetails
+23/11/2023 17:58:53 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 17:58:53 : Info:Entering Method GetUserDetails
+23/11/2023 18:32:05 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:32:05 : Info:Entering Method GetUserDetails
+23/11/2023 18:41:07 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:41:07 : Info:Entering Method GetUserDetails
+23/11/2023 18:45:26 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:45:26 : Info:Entering Method GetUserDetails
+23/11/2023 18:48:21 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 18:51:52 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:51:52 : Info:Entering Method GetUserDetails
+23/11/2023 18:57:02 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:57:02 : Info:Entering Method GetUserDetails
+23/11/2023 18:57:43 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:57:43 : Info:Entering Method GetUserDetails
+23/11/2023 18:59:36 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 18:59:36 : Info:Entering Method GetUserDetails
+23/11/2023 19:26:37 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 19:26:37 : Info:Entering Method GetUserDetails
+23/11/2023 19:31:32 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 19:32:05 : Error:InsertExpense::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 19:34:50 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 19:34:50 : Error:InsertExpense::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 19:36:02 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 19:36:02 : Info:Entering Method GetUserDetails
+23/11/2023 19:37:04 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 19:43:06 : Error:InsertExpense::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 19:48:00 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 19:48:00 : Info:Entering Method GetUserDetails
+23/11/2023 19:48:58 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 19:56:14 : Error:InsertExpense::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 20:01:26 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:01:26 : Info:Entering Method GetUserDetails
+23/11/2023 20:01:53 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 20:04:09 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:04:09 : Info:Entering Method GetUserDetails
+23/11/2023 20:04:35 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 20:05:11 : Error:InsertExpense::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 20:11:10 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:11:10 : Info:Entering Method GetUserDetails
+23/11/2023 20:11:43 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 20:11:43 : Error:Insert_createPaymentSchedule::ItemPart::Invalid object name 'PaymentsSchedule'.
+23/11/2023 20:12:17 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:12:17 : Info:Entering Method GetUserDetails
+23/11/2023 20:12:46 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 20:15:05 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:15:05 : Info:Entering Method GetUserDetails
+23/11/2023 20:15:36 : Info:Entering Method InsertPaymentSchedule
+23/11/2023 20:59:20 : Info:Entering Method GetUserDetailsAuth
+23/11/2023 20:59:20 : Info:Entering Method GetUserDetails

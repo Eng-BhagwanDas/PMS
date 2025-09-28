@@ -1,0 +1,107 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="ReportsMasterPage.master.cs" Inherits="Property_Management_System.Reports.ReportsMasterPage" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>JR Property</title>
+    
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+     
+body, h1, h2, h3, p, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa; 
+    color: #495057; 
+    padding: 20px; 
+}
+
+#header {
+    color: #007bff; /* Dark blue header text color */
+    text-align: center;
+    font-size: 24px; 
+    margin-bottom: 20px;
+}
+
+#nav {
+    background-color: #007bff; /* Dark blue navigation bar background */
+    padding: 10px; 
+}
+
+ul {
+    list-style-type: none;
+}
+
+li {
+    display: inline;
+    margin-right: 20px; 
+}
+
+li a {
+    color: #ffffff; 
+    font-size: 18px; 
+    text-decoration: none;
+}
+
+li a:hover {
+    background-color: #0056b3; 
+    color: #ffffff;
+    padding: 10px; 
+}
+
+#con {
+    border: 2px solid #007bff; 
+    padding: 20px;
+    margin-bottom: 20px; 
+}
+
+footer {
+    background-color: #ffffff; 
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    border-top: 2px solid #007bff; 
+    margin-top: 20px;
+}
+
+
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header id="header">
+            <h1></h1>
+        </header>
+        <nav id="nav">
+            <ul>
+                <li><a href="../Home">Home</a></li>
+            </ul>
+        </nav>
+        <p id="con">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </p>
+        <footer class="sticky-footer bg-white">
+            <div>
+                <div class="copyright text-center my-auto">
+                    <span>Copyright &copy; Property Management System</span>
+                </div>
+            </div>
+        </footer>
+      
+    </form>
+</body>
+
+</html>

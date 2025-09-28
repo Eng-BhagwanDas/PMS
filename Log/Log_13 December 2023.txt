@@ -1,0 +1,24 @@
+13/12/2023 16:41:58 : Info:Entering Method GetUserDetails
+13/12/2023 16:42:50 : Info:Entering Method UploadUserDataToDb
+13/12/2023 16:49:26 : Info:Entering Method GetUserDetails
+13/12/2023 16:53:05 : Info:Entering Method GetUserDetails
+13/12/2023 17:01:08 : Info:Entering Method GetUserDetails
+13/12/2023 17:06:07 : Info:Entering Method GetUserDetails
+13/12/2023 17:06:17 : Info:Entering Method DeactivateUserStatus
+13/12/2023 17:30:35 : Info:Entering Method GetUserDetails
+13/12/2023 17:49:53 : Info:Entering Method DeactivateUserStatus
+13/12/2023 18:05:18 : Info:Entering Method GetUserDetails
+13/12/2023 18:49:14 : Info:Entering Method GetUserDetails
+13/12/2023 19:27:48 : Info:Entering Method GetUserDetails
+13/12/2023 19:42:34 : Info:Entering Method GetUserDetails
+13/12/2023 19:51:20 : Info:Entering Method GetAllProjects :: 
+13/12/2023 20:07:33 : Info:Entering Method GetUserDetails
+13/12/2023 20:34:12 : Info:Entering Method GetUserDetails
+13/12/2023 21:08:02 : Info:Entering Method GetUserDetails
+13/12/2023 22:56:56 : Info:Entering Method GetUserDetails
+13/12/2023 23:07:31 : Info:Entering Method GetUserDetails
+13/12/2023 23:20:33 : Info:Entering Method GetUserDetails
+13/12/2023 23:21:53 : Info:Entering Method GetUserDetails
+13/12/2023 23:39:18 : Info:Entering Method GetUserDetails
+13/12/2023 23:53:23 : Info:Entering Method GetUserDetails
+13/12/2023 23:58:05 : Info:Entering Method GetUserDetails

@@ -1,0 +1,643 @@
+﻿@model List<Property_Management_System.Models.PaymentHistory>
+
+@{
+    ViewBag.Title = "Payment History List";
+}
+
+
+<head>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+
+</head>
+
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    h2 {
+        color: black;
+        margin-bottom: 20px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .thead-dark {
+        background-color: #138496;
+        color: #fff;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    .details-button {
+        margin-right: 5px;
+    }
+</style>
+
+
+
+
+
+@*Table code*@
+<div class="input-group mb-3">
+    <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+</div>
+
+
+<style>
+
+    .payment-type-type1 {
+        color: #3498db;
+        font-weight: bold;
+        /* Blue */
+    }
+
+    .payment-type-type2 {
+        color: #0c9997;
+        font-weight: bold;
+        /* Red */
+    }
+
+    .payment-type-type3 {
+        color: #2ecc71;
+        font-weight: bold;
+        /* Green */
+    }
+
+
+    .amount-tag {
+        display: inline-block;
+        padding: 5px 10px;
+        margin: 0 5px;
+        font-weight: bold;
+        border-radius: 5px;
+    }
+
+
+    .total-amount-tag {
+        background-color: #3498db; /* Blue color */
+        color: #fff; /* White text */
+    }
+
+    .remaining-amount-tag {
+        background-color: #e74c3c; /* Red color */
+        color: #fff; /* White text */
+    }
+
+    .paid-amount-tag {
+        background-color: #2ecc71; /* Green color */
+        color: #fff; /* White text */
+    }
+</style>
+
+
+
+<div class="d-flex justify-content-between mb-3">
+
+
+
+    <div>
+
+        <span id="totalamount" class="amount-tag total-amount-tag" readonly></span>
+    </div>
+
+
+    <div>
+
+        <span id="remainingamount" class="amount-tag remaining-amount-tag" readonly></span>
+    </div>
+
+    <div>
+
+        <span id="totalpaidamount" class="amount-tag paid-amount-tag" readonly></span>
+    </div>
+</div>
+
+
+
+<table class="table table-striped">
+    <thead style="background-color: #01346b; color: #fff;">
+        <tr>
+            <th>Registration Number</th>
+            <th>Customer Name</th>
+            <th>Payment Type</th>
+            <th>Amount</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tab">
+        @foreach (var paymentHistory in Model)
+        {
+            <tr>
+                <td hidden>
+                    <div class="form-group">
+                        <label hidden for="DownPayment" class="col-form-label">Down Payment</label>
+                        <input value="@paymentHistory.RegNumber" class="form-control" id="RegNumber" name="DownPayment">
+
+                    </div>
+                </td>
+                <td>@paymentHistory.RegNumber</td>
+                <td>@paymentHistory.Name</td>
+                <td class="@GetColorClassForPaymentType(paymentHistory.DisplayPaymentType)">
+                    @if (paymentHistory.DisplayPaymentType.ToLower() == "surcharge")
+                    {
+                        <span style="color: #e74c3c;">@paymentHistory.DisplayPaymentType</span>
+                        if (paymentHistory.Amount == 0)
+                        {
+                            <span class="badge badge-success">Paid</span>
+                        }
+                        else
+                        {
+                            <button class="btn btn-danger btn-sm waveoff-button"
+                                    data-toggle="modal"
+                                    data-target="#waveOffModal"
+                                    data-regnumber="@paymentHistory.RegNumber"
+                                    data-amount="@paymentHistory.Amount">
+                                WaveOff
+                            </button>
+                        }
+                    }
+                    else
+                    {
+                        @paymentHistory.DisplayPaymentType
+                    }
+                </td>
+
+
+                <td>@paymentHistory.Amount</td>
+                <td>@paymentHistory.DueDate.ToString("yyyy-MM-dd")</td>
+                <td>@paymentHistory.Status</td>
+                <td>
+                    @if (paymentHistory.Status == "UnPaid")
+                    {
+                        <button class="btn btn-success pay-button btn-sm" onclick="location.href='@Url.Action("AddPaymentHistory", "PaymentHistory", new { registrationnumber = paymentHistory.RegNumber, name = paymentHistory.Name, amount = paymentHistory.Amount, dueDate = paymentHistory.DueDate.ToString("yyyy-MM-dd") })'">
+                            Pay
+                        </button> 
+                        <button class="btn btn-info pay-button btn-sm" onclick="location.href='@Url.Action("Print_Challan", "PaymentHistory", new { RegNumber = paymentHistory.RegNumber, name = paymentHistory.Name, amount = paymentHistory.Amount, dueDate = paymentHistory.DueDate.ToString("yyyy-MM-dd") })'">
+                            Print Challan
+                        </button>
+                    }
+                    else if (paymentHistory.Status == "Paid")
+                    {
+                        <button class="btn btn-info pay-button btn-sm" onclick="location.href='@Url.Action("Print_Report", "PaymentHistory", new { RegNumber = paymentHistory.RegNumber, name = paymentHistory.Name, amount = paymentHistory.Amount, dueDate = paymentHistory.DueDate.ToString("yyyy-MM-dd") })'">
+                            Print
+                        </button>
+                    }
+                    else if (paymentHistory.Status == "UnPaid Surcharge")
+                    {
+                        <button class="btn btn-success btn-sm pay-surcharge-button"
+                                data-toggle="modal"
+                                data-target="#paySurchargeModal"
+                                data-regnumber="@paymentHistory.RegNumber"
+                                data-amount="@paymentHistory.Amount">
+                            Pay Surcharge
+                        </button>
+
+                    }
+
+                    else if (paymentHistory.Status == "Surcharged")
+                    {
+
+
+                        <button class="btn btn-info pay-button btn-sm" onclick="location.href='@Url.Action("Print_ReportSurcharge", "PaymentHistory", new { RegNumber = paymentHistory.RegNumber, name = paymentHistory.Name, amount = paymentHistory.Amount, dueDate = paymentHistory.DueDate.ToString("yyyy-MM-dd") })'">
+                            Print
+                        </button>
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<input hidden id="regNumber" value="" />
+
+
+<div class="modal fade" id="waveOffModal" tabindex="-1" role="dialog" aria-labelledby="waveOffModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="waveOffModalLabel">Wave Off Payment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form id="waveOffForm">
+
+                    <div class="form-group">
+                        <label for="waveOffPercentage">Select Percentage</label>
+                        <select class="form-control" id="waveOffPercentage" name="waveOffPercentage">
+                        </select>
+                    </div>
+
+                    <!-- Display the calculated waveOff amount -->
+                    <div class="form-group">
+                        <label for="waveOffAmount">Wave Off Amount</label>
+                        <input type="text" class="form-control" id="waveOffAmount" name="waveOffAmount" readonly>
+                    </div>
+
+
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button class="btn btn-success"> Pay</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+ @*pay surcharge modal*@
+<div class="modal fade" id="paySurchargeModal" tabindex="-1" role="dialog" aria-labelledby="paySurchargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paySurchargeModalLabel">Pay Surcharge</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="paySurchargeForm">
+
+                   
+                    <div>
+                        <label for="walletAmount">Wallet Amount:</label>
+                        <span id="walletAmount"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="surchargeAmount">Surcharge Amount</label>
+                        <input type="text" class="form-control" id="surchargeAmount" name="surchargeAmount" readonly>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Pay Surcharge</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<button class="btn btn-primary w-100 mt-2" onclick="location.href='@Url.Action("AddNewPayment", "PaymentHistory", new { regNumber = Model.FirstOrDefault()?.RegNumber })'">
+    Add New Payment
+</button>
+
+@functions {
+
+    string GetColorClassForPaymentType(string paymentType)
+    {
+        switch (paymentType.ToLower())
+        {
+            case "possession":
+                return "payment-type-type1";
+            case "half yearly":
+                return "payment-type-type2";
+            case "down payment":
+                return "payment-type-type3";
+            case "payment (extra land charges)":
+                return "payment-type-type2";
+
+            default:
+                return "";
+        }
+    }
+}
+
+<!-- SweetAlert2 Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<script>
+    $('.details-button').click(function () {
+        var regNumber = $(this).data('regnumber');
+        var custName = $(this).data('custname');
+        var totalPayments = $(this).data('totalpayments');
+
+        $('#regNumberPlaceholder').text(regNumber + " ( Total Payments: " + totalPayments + ")");
+
+        $.ajax({
+            url: '@Url.Action("GetPaymentDetails", "PaymentHistory")',
+            type: 'POST',
+            data: { regNumber: regNumber },
+            success: function (data) {
+                $('#paymentDetails').html(data);
+            },
+            error: function () {
+                alert('Error loading payment details.');
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        var regNumber = $('#RegNumber').val();
+        var requestData = { regNumber: regNumber };
+
+        // Getting remaining amount
+        $.ajax({
+            url: '@Url.Action("GetRemainingAmountForRegNumber", "PaymentHistory")',
+            type: 'POST',
+            data: requestData,
+            success: function (remainingAmountToBePaid) {
+                // Check if the response is valid before setting the value
+                if (remainingAmountToBePaid !== null && remainingAmountToBePaid !== undefined) {
+                    $('#remainingamount').text('Remaining Amount :' + remainingAmountToBePaid);
+                } else {
+                    console.log('Invalid response from server.');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log('Error fetching total amount to be paid:', error);
+            }
+        });
+
+        // Getting paid amount
+        $.ajax({
+            url: '@Url.Action("GetPaidAmountForRegNumber", "PaymentHistory")',
+            type: 'POST',
+            data: requestData,
+            success: function (totalpaidAmount) {
+                // Check if the response is valid before setting the value
+                if (totalpaidAmount !== null && totalpaidAmount !== undefined) {
+                    $('#totalpaidamount').text('Paid Amount :' + totalpaidAmount);
+                } else {
+                    console.log('Invalid response from server.');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log('Error fetching total amount paid:', error);
+            }
+        });
+
+        // Getting total amount
+        $.ajax({
+            url: '@Url.Action("GetTotalAmountForRegNumber", "PaymentHistory")',
+            type: 'POST',
+            data: requestData,
+            success: function (totalAmount) {
+                // Check if the response is valid before setting the value
+                if (totalAmount !== null && totalAmount !== undefined) {
+                    $('#totalamount').text('Total Amount :' + totalAmount);
+                } else {
+                    console.log('Invalid response from server.');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.log('Error fetching total amount paid:', error);
+            }
+        });
+
+        $('#search').keyup(function () {
+            search_table($(this).val());
+        });
+
+        function search_table(value) {
+            $('#tab tr').each(function () {
+                var found = false;
+                $(this).each(function () {
+                    if ($(this).text().toLowerCase().indexOf(value.toLowerCase()) >= 0) {
+                        found = true;
+                    }
+                });
+
+                found ? $(this).show() : $(this).hide();
+            });
+        }
+
+        // Populate the dropdown with percentage options
+    var percentageDropdown = $('#waveOffPercentage');
+    var percentageOptions = [10, 20, 30, 50, 100];
+
+    $.each(percentageOptions, function (index, value) {
+        percentageDropdown.append($('<option>', {
+            value: value,
+            text: value + '%'
+        }));
+    });
+
+
+        $('.waveoff-button').click(function () {
+            var regNumber = $(this).data('regnumber');
+            $('#regNumber').val(regNumber);
+            var amount = $(this).data('amount');
+
+            // Add event listener to dropdown change event
+            percentageDropdown.change(function () {
+                var percentage = parseFloat($(this).val());
+
+                // Calculate the waveOff amount
+                var waveOffAmount = Math.round((percentage / 100) * amount);
+
+                // Display the calculated amount
+                $('#waveOffAmount').val(waveOffAmount);
+            });
+
+            // Trigger the change event to set the default wave-off amount
+            percentageDropdown.val(10).trigger('change');
+
+            // Show the modal
+            $('#waveOffModal').modal('show');
+
+        });
+
+        // Add event listener to form submission
+    $('#waveOffForm').submit(function (e) {
+        e.preventDefault();
+
+        var regNumber = $('#regNumber').val();
+        console.log('regnumber:', regNumber);
+
+        // Display the calculated amount
+        waveOffamount = $('#waveOffAmount').val();
+        console.log('Wave Off Amount:', waveOffamount);
+
+
+        // Perform an AJAX call to submit the wave-off amount to the server
+        $.ajax({
+            url: '@Url.Action("WaveOffAmount", "PaymentHistory")',
+            type: 'POST',
+            data: { regNumber: regNumber, waveOffAmount: waveOffamount },
+            success: function (response) {
+                // Handle the response from the server
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: response.message,
+                    }).then(() => {
+                        // Reload the page
+                        location.reload();
+                    });
+
+                } else {
+                    alert('Failed to apply wave-off amount. ' + response.message);
+                }
+            }
+            ,
+            error: function (xhr, status, error) {
+                console.error('Error submitting wave-off amount:', xhr, status, error);
+                alert('Error submitting wave-off amount. Check the console for details.');
+            }
+
+        });
+
+        //close the modal here if needed
+        $('#waveOffModal').modal('hide');
+    });
+
+                $('.pay-surcharge-button').click(function () {
+            var regNumber = $(this).data('regnumber');
+            $('#regNumber').val(regNumber);
+            var surchargeAmount = $(this).data('amount');
+
+            // Display the surcharge amount in the modal
+            $('#surchargeAmount').val(surchargeAmount);
+
+            // Get the customer ID associated with the registration number
+                    // Fetch and display the wallet amount
+                    var custId = getCustIdByRegNumber(regNumber); // Assuming you have regNumber defined somewhere
+                    if (custId) {
+                        var amount = getWalletAmount(custId);
+                        $('#walletAmount').text(amount);
+
+
+                        if (amount < surchargeAmount) {
+                            // Prompt the user about insufficient funds and display the wallet amount
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Insufficient Funds',
+                                html: `Wallet balance is insufficient to pay the surcharge amount. 
+                       <br>Wallet Amount: ${amount}
+                       <br>Please add funds to wallet.`,
+                            }).then(() => {
+                                // Close the modal if the user clicks on "OK" in the warning prompt
+                                $('#paySurchargeModal').modal('hide');
+                            });
+                            return; // Do not proceed with showing the modal
+                        }
+                        console.log('Wallet amount for customer ID:', custId, ' = ', amount);
+                    } else {
+                        console.error('Failed to fetch customer ID.');
+                    }
+            // Show the modal
+            $('#paySurchargeModal').modal('show');
+        });
+
+        // Function to fetch customer ID using AJAX
+
+        function getCustIdByRegNumber(regNumber) {
+            var custId = null;
+
+            $.ajax({
+                url: '@Url.Action("GetCustIdByRegNumber", "PaymentHistory")',
+                type: 'POST',
+                async: false,
+                data: { regnumber: regNumber },
+                success: function (result) {
+                    if (result.success) {
+                        custId = result.custId;
+                    } else {
+                        console.error('Error: ' + result.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching customer ID:', error);
+                }
+            });
+
+            return custId;
+        }
+
+        function getWalletAmount(custId) {
+            var walletAmount = null;
+
+            $.ajax({
+                url: '@Url.Action("GetWalletAmount", "WalletDetails")', 
+                type: 'POST',
+                async: false,
+                data: { custId: custId },
+                success: function (result) {
+                    if (result !== null && result !== undefined) {
+                        walletAmount = result;
+                    } else {
+                        console.error('Invalid response from the server.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching wallet amount:', error);
+                }
+            });
+
+            return walletAmount;
+        }
+
+
+
+            // Add event listener to "Pay Surcharge" form submission
+            $('#paySurchargeForm').submit(function (e) {
+                e.preventDefault();
+
+            var regNumber = $('#regNumber').val();
+            console.log('regnumber:', regNumber);
+
+            // Display the surcharge amount
+            surchargeAmount = $('#surchargeAmount').val();
+            console.log('Surcharge Amount:', surchargeAmount);
+
+            // Perform an AJAX call to submit the surcharge amount to the server
+            $.ajax({
+                url: '@Url.Action("PaySurcharge", "PaymentHistory")',
+                type: 'POST',
+                data: { regNumber: regNumber, surchargeAmount: surchargeAmount },
+                success: function (response) {
+                    // Handle the response from the server
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: response.message,
+                        }).then(() => {
+                            // Reload the page
+                            location.reload();
+                        });
+
+                    } else {
+                        alert('Failed to pay surcharge. ' + response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error submitting surcharge payment:', xhr, status, error);
+                    alert('Error submitting surcharge payment. Check the console for details.');
+                }
+            });
+
+            // close the modal here if needed
+            $('#paySurchargeModal').modal('hide');
+        });
+
+
+    });
+</script>
+

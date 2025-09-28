@@ -1,0 +1,268 @@
+﻿@model Property_Management_System.Models.Users
+
+@{
+    ViewBag.Title = "Create User";
+}
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <style>
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<h2>Create User</h2>
+
+<form id="userForm">
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="User_Fname">First Name:</label>
+            <input type="text" class="form-control" id="User_Fname" name="User_Fname" placeholder="Enter first name" maxlength="50">
+        </div>
+
+        <div class="form-group col-md-6">
+            <label for="User_Lname">Last Name:</label>
+            <input type="text" class="form-control" id="User_Lname" name="User_Lname" placeholder="Enter last name" maxlength="50">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="User_Phone">Phone:</label>
+            <input type="text" class="form-control" id="User_Phone" name="User_Phone" placeholder="92300000000" maxlength="15">
+        </div>
+
+        <div class="form-group col-md-6">
+            <label for="User_Gender">Gender:</label>
+            <select class="form-control" id="User_Gender" name="User_Gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Role_Id">Role:</label>
+        <select class="form-control" id="Role_Id" name="Role_Id"></select>
+    </div>
+
+    <div class="form-group">
+        <label for="User_Email">Email:</label>
+        <input type="email" class="form-control" id="User_Email" name="User_Email" placeholder="Enter email address" maxlength="150">
+    </div>
+
+    <div class="form-group">
+        <label for="User_Address">Address:</label>
+        <textarea class="form-control" id="User_Address" name="User_Address" placeholder="Enter address" rows="3" maxlength="150"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="User_Picture">Profile Picture:</label>
+        <div class="custom-file">
+            <input type="file" class="custom-file-input" id="User_Picture" name="User_Picture" onchange="previewImage(this)">
+            <label class="custom-file-label" for="User_Picture">Choose profile picture</label>
+        </div>
+
+        <!-- Display the selected profile picture -->
+        <div class="mt-3">
+            <img id="preview" alt="Preview" style="max-width: 200px; max-height: 200px; display: none;" />
+        </div>
+    </div>
+
+    <button type="button" onclick="submitForm()" class="btn btn-primary" id="submitButton">
+        <span id="spinner" style="display:none;"><i class="fa fa-spinner fa-spin"></i>&nbsp;</span>
+        Create User
+    </button>
+</form>
+
+<!-- SweetAlert2 Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+
+
+
+        $('#User_Phone').on('input', function () {
+            var sanitizedValue = $(this).val().replace(/[^0-9]/g, ''); // Remove non-numeric characters
+            $(this).val(sanitizedValue); // Set the input value to the sanitized value
+        });
+
+
+        $('#User_Phone').on('input', function () {
+            var phone = $(this).val();
+
+            if (phone.length === 1 && phone !== '9') {
+                $(this).val(''); // Clear the input
+            } else if (phone.length === 2 && phone !== '92') {
+                $(this).val(''); // Clear the input
+            } else if (phone.length === 3 && phone !== '923') {
+                $(this).val(''); // Clear the input
+            } else if (phone.length === 4 && !['0', '1', '2', '3', '4', '5'].includes(phone.charAt(3))) {
+                $(this).val(''); // Clear the input
+            } else if (phone.length === 5 && phone.charAt(3) === '5' && phone.charAt(4) !== '5') {
+                $(this).val(''); // Clear the input
+            } else if (phone.length > 12) {
+                $(this).val(phone.substring(0, 12)); // Limit the input to 12 characters
+            }
+        });
+
+
+        $('.custom-file-input').on('change', function () {
+            var fileName = $(this).val().split('\\').pop();
+            $(this).next('.custom-file-label').html(fileName);
+        });
+
+        // Load roles from server
+        $.ajax({
+            url: '/Users/GetRoles',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var roleDropdown = $('#Role_Id');
+                roleDropdown.empty();
+                $.each(data, function (key, entry) {
+                    roleDropdown.append($('<option></option>').attr('value', entry.Role_Id).text(entry.Role_Name));
+                });
+            },
+            error: function () {
+                console.error('Failed to load roles.');
+            }
+        });
+    });
+
+    function submitForm() {
+        // Get values from form fields
+        var fname = $('#User_Fname').val().trim();
+        var lname = $('#User_Lname').val().trim();
+        var phone = $('#User_Phone').val().trim();
+        var gender = $('#User_Gender').val().trim();
+        var role = $('#Role_Id').val().trim();
+        var email = $('#User_Email').val().trim();
+        var address = $('#User_Address').val().trim();
+
+        // Check if any field is empty
+        if (!fname || !lname || !phone || !gender || !role || !email || !address) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please fill in all fields.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if any field is empty
+        }
+
+        // Create user object with non-empty values
+        var user = {
+            User_Fname: fname,
+            User_Lname: lname,
+            User_Phone: phone,
+            User_Gender: gender,
+            Role_Id: role,
+            User_Email: email,
+            User_Address: address
+        };
+
+
+        // Validate email format using a regular expression
+        var emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailRegex.test(email)) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please enter a valid email address.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if email format is invalid
+        }
+
+        // Capture selected file
+        var pictureInput = $('#User_Picture')[0];
+        var picture = pictureInput.files[0];
+
+        if (!pictureInput || !picture) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please choose a profile picture.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if no profile picture is selected
+        }
+
+        // Create a FormData object to send data including the file
+        var formData = new FormData();
+        formData.append('User_Fname', user.User_Fname);
+        formData.append('User_Lname', user.User_Lname);
+        formData.append('User_Phone', user.User_Phone);
+        formData.append('User_Gender', user.User_Gender);
+        formData.append('Role_Id', user.Role_Id);
+        formData.append('User_Email', user.User_Email);
+        formData.append('User_Address', user.User_Address);
+        formData.append('Picture', picture);
+
+        // Perform AJAX call
+        $.ajax({
+            url: '/Users/AddUser',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (result) {
+                // Handle success and error responses
+                if (result.success) {
+                    // Display success alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'User Created Successfully!',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        // Redirect to all users list
+                        window.location.href = '/Users/ListAllUsers';
+                    });
+                } else {
+                    // Display error alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Error!',
+                        text: result.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (error) {
+                console.error('Failed to add user:', error);
+                // Handle error, e.g., show an error message
+            }
+        });
+    }
+
+    function previewImage(input) {
+        var preview = document.getElementById('preview');
+        var file = input.files[0];
+        var reader = new FileReader();
+
+        reader.onloadend = function () {
+            preview.src = reader.result;
+            preview.style.display = 'block';
+        };
+
+        if (file) {
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+    }
+</script>

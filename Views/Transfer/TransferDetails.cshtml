@@ -1,0 +1,262 @@
+﻿@{
+    ViewBag.Title = "Transfer_Details";
+}
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #3498db;
+        margin-bottom: 20px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: center;
+        margin: 20px auto;
+        max-width: 800px;
+    }
+
+    .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .transfer-details {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        transition: transform 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+        .transfer-details:hover {
+            transform: scale(1.05); 
+        }
+
+    .profile-picture img {
+        width: 100px;
+        height: 100px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 50%;
+        border: 3px solid #3498db;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .profile-picture:hover img {
+        transform: scale(1.5);
+    }
+
+    .common-details {
+        background-color: #3498db;
+        color: #fff;
+        border: 1px solid #297fb8;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px; 
+        box-sizing: border-box;
+        text-align: center;
+        font-size: 1.2em; 
+    }
+
+    input.form-control {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        box-sizing: border-box;
+    }
+
+    .customer-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    .customer-info-value {
+        display: inline-block;
+        margin-left: 10px;
+        color: #333; 
+    }
+</style>
+
+<h2>Transfer Details</h2>
+
+<div class="container">
+    <div class="main-grid">
+        <div class="transfer-details" id="transferFromDetails" onclick="transferfrom()">
+            <h3>Transfer From</h3>
+            <div class="profile-picture" id="profilePictureFrom">
+                <img alt="Profile Picture Not Available">
+            </div>
+            <div>
+                <span id="transferFrom"></span>
+                <input hidden id="Cust_IDTransferfrom" value="" />
+            </div>
+        </div>
+
+        <div class="transfer-details" id="transferToDetails" onclick="transferto()">
+            <h3>Transfer To</h3>
+            <div class="profile-picture" id="profilePictureTo">
+                <img alt="Profile Picture Not Available">
+            </div>
+            <div>
+                <span id="transferTo"></span>
+                <input hidden id="Cust_IDTransferTo" value="" />
+            </div>
+        </div>
+    </div>
+
+    <div class="common-details" id="commonDetails">
+        <div>
+            Transfer Fee: Rs <span id="transferFee"></span>
+        </div>
+        <div>
+            Transfer Date: <span id="transferDate"></span>
+        </div>
+    </div>
+</div>
+
+<div>
+    
+    <input hidden class="form-control" id="transferIdInput" value="@ViewBag.transferId" readonly />
+</div>
+
+<!-- Customer Details Modal -->
+<div class="modal fade" id="customerDetailsModal" tabindex="-1" role="dialog" aria-labelledby="customerDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="customerDetailsModalLabel">Customer Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+               
+                <div class="form-group">
+                    <label for="modalFirstName">First Name:</label>
+                    <span id="modalFirstName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="modalLastName">Last Name:</label>
+                    <span id="modalLastName"></span>
+                </div>
+                <div class="form-group">
+                    <label for="modalCnic">CNIC:</label>
+                    <span id="modalCnic"></span>
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email:</label>
+                    <span id="modalEmail"></span>
+                </div>
+                <div class="form-group">
+                    <label for="modalPhone">Phone:</label>
+                    <span id="modalPhone"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var transferId = $("#transferIdInput").val();
+
+        $.ajax({
+            url: '/Transfer/Transfer_Details',
+            type: 'POST',
+            data: { transferId: transferId },
+            success: function (result) {
+                if (result.success) {
+                    // Transfer From details
+                    $("#transferFrom").text(result.Transfer_From);
+                    
+                    var profilePictureUrlFrom = '/Uploads/' + result.Transfer_From_Id + '/' + result.Transfer_From_Profile_Name;
+                    $("#profilePictureFrom img").attr("src", profilePictureUrlFrom);
+
+                    // Transfer To details
+                    $("#transferTo").text(result.Transfer_To);
+                    var profilePictureUrlTo = '/Uploads/' + result.Transfer_To_Id + '/' + result.Transfer_To_Profile_Name;
+                    $("#profilePictureTo img").attr("src", profilePictureUrlTo);
+
+                    // Common Details
+                    $("#transferFee").text(result.Transfer_Fee);
+                    $('#Cust_IDTransferfrom').val(result.Transfer_From_Id);
+                    $('#Cust_IDTransferTo').val(result.Transfer_To_Id);
+
+                    // Convert date to English
+                    var transferDate = new Date(result.Transfer_Date);
+                    var options = { year: 'numeric', month: 'long', day: 'numeric' };
+                    var englishDate = transferDate.toLocaleDateString('en-US', options);
+                    $("#transferDate").text(englishDate);
+                } else {
+                    console.log("Failed to retrieve transfer details: ", result.message);
+                }
+            },
+            error: function (error) {
+                console.log("Error fetching transfer details: ", error);
+            }
+        });
+    });
+
+    function transferfrom() {
+        var custIdTransferfrom = $('#Cust_IDTransferfrom').val();
+        console.log('custid from', custIdTransferfrom);
+        getTransferDetails(custIdTransferfrom);
+    }
+
+    function transferto() {
+        var custIdTransferTo = $('#Cust_IDTransferTo').val();
+        getTransferDetails(custIdTransferTo);
+    }
+
+    function getTransferDetails(custId) {
+
+        console.log('custId', custId);
+        $.ajax({
+            url: '/Customer/GetTransferDetails',
+            type: 'POST',
+            data: { custId: custId },
+
+            success: function (result) {
+                // Populate modal content with customer details
+                $('#modalCustId').text(result.Cust_Id);
+                $('#modalFirstName').text(result.Cust_FName);
+                $('#modalLastName').text(result.Cust_LName);
+                $('#modalCnic').text(result.Cust_CNIC);
+                $('#modalEmail').text(result.Cust_Email);
+                $('#modalPhone').text(result.Cust_Phone);
+
+                // Show the modal
+                $('#customerDetailsModal').modal('show');
+            },
+            error: function (error) {
+                console.log("Error fetching transfer details: ", error);
+            }
+        });
+    }
+</script>

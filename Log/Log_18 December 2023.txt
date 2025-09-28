@@ -1,0 +1,21 @@
+18/12/2023 17:38:35 : Info:Entering Method GetUserDetails
+18/12/2023 17:44:34 : Info:Entering Method GetUserDetails
+18/12/2023 17:52:19 : Info:Entering Method GetUserDetails
+18/12/2023 18:19:43 : Info:Entering Method GetUserDetails
+18/12/2023 19:38:49 : Info:Entering Method GetUserDetails
+18/12/2023 19:49:34 : Info:Entering Method GetUserDetails
+18/12/2023 19:52:05 : Info:Entering Method GetUserDetails
+18/12/2023 21:09:51 : Info:Entering Method GetUserDetails
+18/12/2023 22:28:32 : Info:Entering Method GetUserDetails
+18/12/2023 22:31:40 : Info:Entering Method GetUserDetails
+18/12/2023 22:32:37 : Info:Entering Method UploadRegistrationDataToDb
+18/12/2023 22:33:18 : Info:Entering Method UploadRegistrationDataToDb
+18/12/2023 22:47:44 : Info:Entering Method CreateProject
+18/12/2023 22:48:06 : Info:Entering Method CreateProject
+18/12/2023 22:48:07 : Info:Entering Method CreateProject
+18/12/2023 22:48:30 : Info:Entering Method GetAllProjects :: 
+18/12/2023 22:54:23 : Info:Entering Method UploadUserDataToDb
+18/12/2023 22:54:37 : Info:Entering Method UploadUserDataToDb
+18/12/2023 23:11:16 : Info:Entering Method InsertPaymentSchedule
+18/12/2023 23:47:18 : Info:Entering Method GetUserDetails
+18/12/2023 23:53:30 : Info:Entering Method InsertPaymentSchedule

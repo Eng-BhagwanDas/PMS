@@ -1,0 +1,26 @@
+1/28/2025 1:06:52 AM : Info:Entering Method InsertPaymentSchedule
+1/28/2025 1:10:16 AM : Info:Entering Method UploadRegistrationDataToDb
+1/28/2025 1:15:57 AM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:15:57 AM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:15:57 AM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:15:57 AM : Info:Reading payment details from the database
+1/28/2025 1:15:57 AM : Info:print list
+1/28/2025 1:16:22 AM : Info:Entering Method Print_Report
+1/28/2025 1:16:22 AM : Info:Entered try block print report action
+1/28/2025 1:16:22 AM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Reading payment details from the database
+1/28/2025 1:16:22 AM : Info:print list
+1/28/2025 1:16:22 AM : Info:Generated payment details for printing
+1/28/2025 1:16:22 AM : Info:Redirecting to Index action of HomeController
+1/28/2025 1:16:22 AM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:16:22 AM : Info:Reading payment details from the database
+1/28/2025 1:16:22 AM : Info:print list
+1/28/2025 1:18:57 AM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:18:57 AM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:18:57 AM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/28/2025 1:18:57 AM : Info:Reading payment details from the database
+1/28/2025 1:18:57 AM : Info:print list

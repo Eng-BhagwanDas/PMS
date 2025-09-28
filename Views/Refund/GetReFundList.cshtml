@@ -1,0 +1,289 @@
+﻿@model List<Property_Management_System.Models.Refund>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .h2 {
+        color: #007bff;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .thead-dark {
+        background-color: #138496;
+        color: #fff;
+    }
+
+    .btn-outline-primary {
+        color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+
+    /* Customize button styles */
+    .btn-icon {
+        font-size: 14px; 
+        margin-right: 5px;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out;
+        position: relative;
+        display: inline-block;
+    }
+
+        .btn-icon[title]:hover:after {
+            content: attr(title);
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Roboto', sans-serif;
+        }
+
+    .btn-payment[title]:hover:after {
+        background-color: #28a745;
+    }
+
+    .btn-edit[title]:hover:after {
+        background-color: #007bff;
+    }
+
+    .btn-attachments[title]:hover:after {
+        background-color: #17a2b8;
+    }
+
+    .btn-transfer[title]:hover:after {
+        background-color: #ff5733;
+    }
+
+    .btn-refund[title]:hover:after {
+        background-color: #dc3545;
+    }
+
+    .btn-icon[title]:hover:after {
+        opacity: 1;
+    }
+
+    .btn-payment,
+    .btn-edit,
+    .btn-attachments,
+    .btn-transfer,
+    .btn-refund {
+        font-size: 14px;
+        padding: 8px;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: transform 0.3s ease-in-out;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .btn-payment {
+        background-color: #28a745; /* Green color for payment button */
+    }
+
+    .btn-edit {
+        background-color: #007bff; /* Blue color for edit button */
+    }
+
+    .btn-attachments {
+        background-color: #17a2b8; /* Aqua color for attachments button */
+    }
+
+    .btn-transfer {
+        background-color: #ff5733; /* A different color for transfer button */
+    }
+
+    .btn-refund {
+        background-color: #dc3545; /* Red color for refund button */
+    }
+
+        .btn-payment:hover,
+        .btn-edit:hover,
+        .btn-attachments:hover,
+        .btn-transfer:hover,
+        .btn-refund:hover {
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container">
+    <h2 class="text-center mb-4">ReFund List</h2>
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <label for="projectDropdown" class="form-label">Select Project:</label>
+            <select class="form-control" id="projectDropdown"></select>
+        </div>
+    </div>
+
+    <div class="input-group mb-3">
+        <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+    </div>
+    <table style="border-radius: 8px;" class="table table-bordered">
+        <thead style="background-color: #01346b; color: #fff">
+            <tr>
+                <th>ReFund Id</th>
+                <th>Registration Number</th>
+                <th>Cust Id</th>
+                <th>ReFund Amount</th>
+                <th>ReFund Fee</th>
+                <th>ReFund Date</th>
+               
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody id="tab">
+          
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+
+
+         $.ajax({
+            url: '@Url.Action("GetProjectsList", "Inventory")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (projects) {
+                populateProjectDropdown(projects);
+            },
+            error: function (errormessage) {
+                console.log(errormessage.responseText);
+            }
+        });
+
+        $('#search').keyup(function () {
+            search_table($(this).val());
+        });
+
+        function search_table(value) {
+            $('#tab tr').each(function () {
+                var found = false;
+                $(this).each(function () {
+                    if ($(this).text().toLowerCase().indexOf(value.toLowerCase()) >= 0) {
+                        found = true;
+                    }
+                });
+
+                found ? $(this).show() : $(this).hide();
+            });
+        }
+
+
+
+    });
+
+  function populateProjectDropdown(projects) {
+            var projectDropdown = $('#projectDropdown');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project'));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+
+            // Add an event handler for the project dropdown
+            projectDropdown.change(function () {
+                var selectedProjectId = $(this).val();
+                console.log('Selected Project ID:', selectedProjectId);
+
+                // Make an AJAX request to the server to get inventory data based on the selected project
+                $.ajax({
+                    url: '@Url.Action("GetRefundListByProject", "Refund")',
+                    type: 'GET',
+                    dataType: 'json',
+                    data: { projectId: selectedProjectId },
+                    success: function (refundlist) {
+                        // Update the table with the new inventory data
+                        updateRefundTable(refundlist);
+                    },
+                    error: function (errormessage) {
+                        console.log(errormessage.responseText);
+                    }
+                });
+            });
+    }
+
+
+
+    function updateRefundTable(refundlist) {
+    var tableBody = $('#tab');
+    tableBody.empty(); // Clear the existing rows
+
+        if (refundlist && refundlist.length > 0) {
+            $.each(refundlist, function (index, refund) {
+            // Convert the timestamp to a Date object
+            var date = new Date(parseInt(refund.Refund_Date.substr(6)));
+
+            // Format the date as desired without spaces
+            var formattedDate = date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short', // Use short month names (e.g., Jan, Feb)
+                day: '2-digit'
+            }).replace(/ /g, ''); // Remove spaces
+
+                var row = $('<tr>').append(
+                    $('<td>').text(refund.Refund_Id),
+                    $('<td>').text(refund.RegNumber),
+                    $('<td>').text(refund.Name),
+                    $('<td>').text(refund.Refund_Amount),
+                    $('<td>').text(refund.Refund_Fee),
+                    $('<td>').text(formattedDate), // Use the formatted date
+                   
+                $('<td>').append(
+                $('<div>').addClass('d-flex').append(
+                   // $('<i>').addClass('fas fa-edit btn-icon btn-edit').attr('title', 'Edit').on('click', function () {
+                     //   location.href = '@Url.Action("EditRefund", "Refund")?Refund_Id=' + refund.Refund_Id;
+                    //}),
+                )
+            ),
+
+            );
+
+            tableBody.append(row);
+        });
+    } else {
+        // Handle the case when no registration data is returned
+        var emptyRow = $('<tr>').append($('<td colspan="9">No refund data available</td>'));
+        tableBody.append(emptyRow);
+    }
+}
+
+</script>

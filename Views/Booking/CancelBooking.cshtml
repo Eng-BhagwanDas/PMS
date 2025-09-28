@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "Cancel Bookings";
+}
+
+<h2>Cancel Bookings</h2>
+<p>Are you sure you want to cancel Booking?</p>
+
+@using (Html.BeginForm("CancelBookingConfirmed", "Booking", new { id = ViewBag.bookingId }, FormMethod.Post))
+{
+    <input type="submit" value="Cancel" class="btn btn-danger" />
+    <a href="@Url.Action("ListAllBookings", "Booking")" class="btn btn-secondary">Cancel</a>
+}

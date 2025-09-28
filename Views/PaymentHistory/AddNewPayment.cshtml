@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Payment</title>
+    <link rel="stylesheet" href="path/to/your/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Payment</h2>
+
+        <form id="paymentForm">
+
+
+            <div class="form-group">
+                <label for="RegNumber" class="col-form-label">Reg Number</label>
+                <input readonly value="@ViewBag.RegNumber" class="form-control" id="RegNumber" name="RegNumber">
+
+            </div>
+
+            <div class="form-group">
+                <label for="Cust_ID" class="col-form-label">Cust Id</label>
+                <input readonly value="" class="form-control" id="Cust_ID" name="Cust_Id">
+
+            </div>
+
+            <div class="form-group">
+                <label for="Project_Id" class="col-form-label">Project Id</label>
+                <input readonly value="" class="form-control" id="Project_Id" name="Project_Id">
+
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="paymentType">Payment Type</label>
+                <select class="form-control" id="txtPayType" name="txtPayType" required>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason</label>
+                <input type="text" class="form-control" id="reason" name="reason" />
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input type="number" class="form-control" id="amount" name="amount" required />
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" class="form-control" id="dueDate" name="dueDate" required />
+            </div>
+
+            <button type="button" onclick="submitPayment()" class="btn btn-primary">Submit Payment</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+
+    <script>
+
+        $(document).ready(function () {
+            var regNumber = $('#RegNumber').val();
+            console.log('regnumber : ', regNumber);
+
+
+
+            // Fetch payment types from the server
+            $.ajax({
+                url: "/PaymentSchedule/GetPaymentTypes",
+                type: "GET",
+                dataType: "json",
+                success: function (paymentTypes) {
+                    // Populate the dropdown with payment types
+                    populatePaymentTypesDropdown(paymentTypes);
+                    // Set paytype to 7
+                    $('#txtPayType').val(7);
+                },
+                error: function (errormessage) {
+                    console.log(errormessage.responseText);
+                }
+            });
+
+
+
+             $.ajax({
+                url: '@Url.Action("ReteriveInformationForRegNumber", "PaymentHistory")',
+                type: 'POST',
+                data: { regNumber: regNumber },
+                dataType: 'json',
+                success: function (infoRegNumberPayments) {
+                    console.log('Information retrieved successfully:', infoRegNumberPayments);
+
+
+                    $('#Cust_ID').val(infoRegNumberPayments.Cust_ID);
+                    $('#Project_Id').val(infoRegNumberPayments.Project_Id);
+
+
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error retrieving information for regNumber:', error);
+                }
+            });
+
+            function populatePaymentTypesDropdown(paymentTypes) {
+                var dropdown = $("#txtPayType");
+                dropdown.empty();
+
+                // Add default non-selectable option
+                dropdown.append($("<option>").val("").text("Select Payment Type").prop("disabled", true));
+
+                // Add options to the dropdown
+                paymentTypes.forEach(function (item) {
+                    dropdown.append($("<option>").val(item.PaymentType_Id).text(item.PaymentType_Name));
+                });
+            }
+
+
+        });
+
+          var createdBy = "@Session["username"]";
+
+        function submitPayment() {
+            var regNumber = $('#RegNumber').val();
+            var custId = $('#Cust_ID').val();
+            var projectId = $('#Project_Id').val();
+            var paymentType = $('#txtPayType').val();
+            var amount = $('#amount').val();
+            var dueDate = $('#dueDate').val();
+            var reason = $('#reason').val(); // Added for the new Reason textbox
+
+            // Validate the required fields
+            if (!regNumber || !custId || !projectId || !paymentType || !amount || !dueDate) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Prepare data for the AJAX request
+            var paymentData = {
+               
+                RegNumber: regNumber,
+                Cust_ID: custId,
+                Project_Id: projectId,
+                PaymentType_Id: paymentType,
+                Amount: amount,
+                dueDate: dueDate,
+                ExtraAmountReason: reason,
+                CreatedBy: createdBy
+            };
+
+            console.log('paymentdata', paymentData);
+
+            // Send the AJAX request to submit the payment
+            $.ajax({
+                url: '/PaymentHistory/SubmitNewPayment',
+                type: 'POST',
+                dataType: 'json',
+                data: paymentData,
+                success: function (response) {
+
+
+                    var successMessage = "Extra Payment Added Successfully!";
+
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: successMessage,
+                        showConfirmButton: true,
+                        timer: 3000
+                    });
+
+                },
+                error: function (xhr, status, error) {
+
+                    alert('Error submitting payment: ' + error);
+                }
+            }).then(() => {
+                // Redirect to the registration page
+                window.location.href = '/Registration/ListAllRegistrations';
+            });
+        }
+    </script>
+
+   
+
+</body>
+
+
+</html>

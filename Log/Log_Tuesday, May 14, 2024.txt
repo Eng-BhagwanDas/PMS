@@ -1,0 +1,9 @@
+5/14/2024 12:33:23 AM : Info:Entering Method GetAllProjects :: 
+5/14/2024 12:34:06 AM : Info:Entering Method GetAllProjects :: 
+5/14/2024 12:39:48 AM : Info:Entering Method GetUserDetails
+5/14/2024 12:40:01 AM : Info:Entering Method GetAllProjects :: 
+5/14/2024 1:37:19 AM : Info:Entering Method GetUserDetails
+5/14/2024 3:23:56 PM : Info:Entering Method GetUserDetails
+5/14/2024 4:24:53 PM : Info:Entering Method GetUserDetails
+5/14/2024 6:06:21 PM : Info:Entering Method GetUserDetails
+5/14/2024 7:15:52 PM : Info:Entering Method GetUserDetails

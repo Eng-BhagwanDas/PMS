@@ -1,0 +1,22 @@
+6/29/2024 2:28:42 PM : Info:Entering Method InsertPaymentSchedule
+6/29/2024 3:04:24 PM : Info:Entering Method GetUserDetails
+6/29/2024 3:39:47 PM : Info:Entering Method GetUserDetails
+6/29/2024 4:28:27 PM : Info:Entering Method GetUserDetails
+6/29/2024 5:50:04 PM : Info:Entering Method GetUserDetails
+6/29/2024 5:58:38 PM : Info:Entering Method GetAllProjects :: 
+6/29/2024 7:15:36 PM : Info:Entering Method GetUserDetails
+6/29/2024 7:23:00 PM : Info:Entering Method InsertPaymentSchedule
+6/29/2024 7:30:29 PM : Info:Entering Method Print_Challan
+6/29/2024 7:30:29 PM : Info:Entered try block print challan action
+6/29/2024 7:30:29 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:29 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:29 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:29 PM : Info:Reading payment details from the database
+6/29/2024 7:30:29 PM : Info:print list
+6/29/2024 7:30:29 PM : Info:Generated payment details for printing challan
+6/29/2024 7:30:29 PM : Info:Redirecting to Index action of HomeController
+6/29/2024 7:30:30 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:30 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:30 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrintChallan
+6/29/2024 7:30:30 PM : Info:Reading payment details from the database
+6/29/2024 7:30:30 PM : Info:print list

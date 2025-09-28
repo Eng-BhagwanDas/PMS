@@ -1,0 +1,13 @@
+6/27/2024 2:12:31 PM : Info:Entering Method GetAllProjects :: 
+6/27/2024 2:17:39 PM : Info:Entering Method GetUserDetails
+6/27/2024 2:19:20 PM : Info:Entering Method CreateProject
+6/27/2024 2:19:34 PM : Info:Entering Method GetAllProjects :: 
+6/27/2024 2:20:55 PM : Info:Entering Method GetUserDetails
+6/27/2024 2:26:18 PM : Info:Entering Method GetAllProjects :: 
+6/27/2024 2:35:59 PM : Info:Entering Method GetUserDetails
+6/27/2024 3:08:23 PM : Info:Entering Method GetUserDetails
+6/27/2024 4:21:52 PM : Info:Entering Method InsertPaymentSchedule
+6/27/2024 4:21:55 PM : Info:Entering Method GetUserDetails
+6/27/2024 4:32:50 PM : Info:Entering Method InsertPaymentSchedule
+6/27/2024 5:22:15 PM : Info:Entering Method GetUserDetails
+6/27/2024 5:26:07 PM : Info:Entering Method InsertPaymentSchedule

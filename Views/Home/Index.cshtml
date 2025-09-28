@@ -1,0 +1,599 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    <style>
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+            border-radius: 15px;
+            height: 150px;
+            cursor: pointer;
+        }
+
+            .card:hover {
+                transform: scale(1.05);
+            }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+
+        .card-text {
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 10px;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .details-btn {
+            position: absolute;
+            bottom: 10px;
+            left: 10px; /* bottom left */
+            line-height: 1;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: .75rem;
+            background-color: var(--clr);
+            color: #fff;
+            border-radius: 10rem;
+            font-weight: 600;
+            padding: .75rem 1rem;
+            padding-left: 20px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background-color .3s;
+        }
+
+        .button__icon-wrapper {
+            flex-shrink: 0;
+            width: 25px;
+            height: 25px;
+            position: relative;
+            color: var(--clr);
+            background-color: #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .details-btn:hover {
+            background-color: #000;
+        }
+
+            .details-btn:hover .button__icon-wrapper {
+                color: #000;
+            }
+
+        .button__icon-svg--copy {
+            position: absolute;
+            transform: translate(-150%, 150%);
+        }
+
+        .details-btn:hover .button__icon-svg:first-child {
+            transition: transform .3s ease-in-out;
+            transform: translate(150%, -150%);
+        }
+
+        .details-btn:hover .button__icon-svg--copy {
+            transition: transform .3s ease-in-out .1s;
+            transform: translate(0);
+        }
+
+        /* Print icon style */
+        .print-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- Bootstrap CSS and JS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+    <div class="form-group col-md-12">
+        <label for="ProjectId" class="text-black">Project Name:</label>
+        <select class="form-control" id="ProjectId" name="ProjectId"></select>
+    </div>
+
+
+
+    <!-- registration modal -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- Increased modal size (modal-lg) -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Transfer and Refund</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" id="popupCards">
+                        <!-- Dynamically appended cards will go here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--  HTML for the Payments modal -->
+    <div class="modal fade" id="paymentsModal" tabindex="-1" role="dialog" aria-labelledby="paymentsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- Increased modal size (modal-lg) -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentsModalLabel">Detailed Paid Amounts</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="paymentsModalBody">
+                    <!-- Content for detailed paid amounts will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card bg-info text-white text-center position-relative">
+
+                    <h5 class="card-title">Total Inventory</h5>
+                    <p class="card-text" id="inventoryCount"></p>
+                    <!-- Details button for card -->
+                    <a href="@Url.Action("ListInventory","Inventory")" class="details-btn">
+                        <span class="button__icon-wrapper">
+                            <svg width="10" class="button__icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                            <svg class="button__icon-svg button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="10" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                        </span>
+                        Details
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card bg-success text-white text-center position-relative">
+
+                    <h5 class="card-title">Total Customers</h5>
+                    <p class="card-text" id="customerCount"></p>
+                    <!-- Details button for card -->
+                    <a href="@Url.Action("ListCustomers","Customer")" class="details-btn">
+                        <span class="button__icon-wrapper">
+                            <svg width="10" class="button__icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                            <svg class="button__icon-svg button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="10" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                        </span>
+                        Details
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div id="registrationCard" class="card bg-primary text-white text-center position-relative" onclick="openTransferAndRefundCards()">
+
+                    <h5 class="card-title">Total Registrations</h5>
+                    <p class="card-text" id="registrationCount"></p>
+                    <!-- Details button for card -->
+                    <a href="@Url.Action("ListAllRegistrations","Registration")" class="details-btn">
+                        <span class="button__icon-wrapper">
+                            <svg width="10" class="button__icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                            <svg class="button__icon-svg button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="10" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                        </span>
+                        Details
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card bg-secondary text-white text-center position-relative">
+
+                    <h5 class="card-title">Total Users</h5>
+                    <p class="card-text" id="userCount"></p>
+                    <!-- Details button for card -->
+                    <a href="@Url.Action("ListAllUsers","Users")" class="details-btn">
+                        <span class="button__icon-wrapper">
+                            <svg width="10" class="button__icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                            <svg class="button__icon-svg button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="10" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor" d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                        </span>
+                        Details
+                    </a>
+                </div>
+            </div>
+
+
+            <!--paid Payments Cards -->
+            <div class="col-md-4 mb-4">
+                <div class="card bg-dark bg-gradient text-white text-center position-relative">
+                    <h5 class="card-title">Total Paid Payments</h5>
+                    <p class="card-text" id="paymentCount"></p>
+                    <!-- Details button for card -->
+                    <button type="button" class="details-btn" onclick="openPaymentsModal()">
+                        <span class="button__icon-wrapper">
+                            <svg width="10" class="button__icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor"
+                                      d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                            <svg class="button__icon-svg button__icon-svg--copy" xmlns="http://www.w3.org/2000/svg" width="10"
+                                 fill="none" viewBox="0 0 14 15">
+                                <path fill="currentColor"
+                                      d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"></path>
+                            </svg>
+                        </span>
+                        Details
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- due Payments Cards -->
+            <div class="col-md-4 mb-4">
+                <div class="card bg-danger bg-gradient text-white text-center position-relative">
+                    <h5 class="card-title">Total Due Payments</h5>
+                    <p class="card-text" id="duepaymentCount"></p>
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        $(document).ready(function () {
+
+            getprojectslist();
+            getInventoryCount();
+            getCustomerCount();
+            getregistrationcount();
+            getusescount();
+            getTotalPaidPayments();
+            getduepayments();
+
+
+        });
+
+        function getprojectslist() {
+            $.ajax({
+                url: '@Url.Action("GetProjectsList", "Inventory")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (projects) {
+                    populateProjectDropdown(projects);
+                },
+                error: function (errormessage) {
+                    console.log(errormessage.responseText);
+                }
+            });
+        }
+
+         function populateProjectDropdown(projects) {
+             var projectDropdown = $('#ProjectId');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project'));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+    }
+
+
+        // Add an event handler for the project dropdown
+        $('#ProjectId').change(function () {
+            var selectedProjectId = $(this).val();
+            console.log('Selected Project ID:', selectedProjectId);
+            getInventoryCountByProject();
+            getregistrationcountByProject();
+            getTotalPaymentsByProject();
+            getduepaymentsByProject();
+        });
+
+        //get inventory count function
+        function getInventoryCount() {
+            // Fetch and update inventory count
+            $.ajax({
+                url: '/Home/GetInventoryCount',
+                type: 'GET',
+                success: function (data) {
+                    $('#inventoryCount').text(data.count);
+                },
+                error: function () {
+                    $('#inventoryCount').text('Error fetching count');
+                }
+            });
+        }
+
+
+        //get inventory count function
+        function getInventoryCountByProject() {
+            var selectedProjectId = $('#ProjectId').val();
+            console.log('get inventory count by project id : ', selectedProjectId);
+            // Fetch and update inventory count
+            $.ajax({
+                url: '/Home/GetInventoryCountByProject',
+                type: 'GET',
+                data: { projectId: selectedProjectId },
+                success: function (data) {
+                    $('#inventoryCount').text(data.count);
+                },
+                error: function () {
+                    $('#inventoryCount').text('Error fetching count');
+                }
+            });
+        }
+
+
+        //function to get customer count
+        function getCustomerCount() {
+
+            // Fetch and update customer count
+            $.ajax({
+                url: '/Home/GetCustomerCount',
+                type: 'GET',
+                success: function (data) {
+                    $('#customerCount').text(data.count);
+                },
+                error: function () {
+                    $('#customerCount').text('Error fetching count');
+                }
+            });
+        }
+
+        //get registration count function
+        function getregistrationcount() {
+            // Fetch and update registration count
+            $.ajax({
+                url: '/Home/GetRegistrationCount',
+                type: 'GET',
+                success: function (data) {
+                    $('#registrationCount').text(data.count);
+                },
+                error: function () {
+                    $('#registrationCount').text('Error fetching count');
+                }
+            });
+
+        }
+
+        //get registration count function
+        function getregistrationcountByProject() {
+            // Fetch and update registration count
+            var selectedProjectId = $('#ProjectId').val();
+            $.ajax({
+                url: '/Home/GetRegistrationCountByProject',
+                type: 'GET',
+                data: { projectId: selectedProjectId },
+                success: function (data) {
+                    $('#registrationCount').text(data.count);
+                },
+                error: function () {
+                    $('#registrationCount').text('Error fetching count');
+                }
+            });
+
+        }
+
+        //get users count function
+        function getusescount() {
+            // Fetch and update user count
+            $.ajax({
+                url: '/Home/GetUsersCount',
+                type: 'GET',
+                success: function (data) {
+                    $('#userCount').text(data.count);
+                },
+                error: function () {
+                    $('#userCount').text('Error fetching count');
+                }
+            });
+
+        }
+
+        //get total payments function
+        function getTotalPaidPayments() {
+            // Fetch and total payments
+            $.ajax({
+                url: '/Home/GetTotalPaidPayment',
+                type: 'GET',
+                success: function (data) {
+                    $('#paymentCount').text('Rs' + ' ' + data.count);
+                },
+                error: function () {
+                    $('#paymentCount').text('Error fetching count');
+                }
+            });
+        }
+
+
+
+        //get total payments function
+        function getduepayments() {
+            // Fetch and total payments
+            $.ajax({
+                url: '/Home/GetTotalDuePayment',
+                type: 'GET',
+                success: function (data) {
+                    $('#duepaymentCount').text('Rs' + ' ' + data.count);
+                },
+                error: function () {
+                    $('#duepaymentCount').text('Error fetching count');
+                }
+            });
+        }
+
+
+        //get total payments function
+        function getduepaymentsByProject() {
+            var selectedProjectId = $('#ProjectId').val();
+            // Fetch and total payments
+            $.ajax({
+                url: '/Home/GetTotalDuePaymentByProject',
+                type: 'GET',
+                data: { projectId: selectedProjectId },
+                success: function (data) {
+                    $('#duepaymentCount').text('Rs' + ' ' + data.count);
+                },
+                error: function () {
+                    $('#duepaymentCount').text('Error fetching count');
+                }
+            });
+        }
+
+
+        //get total payments function
+        function getTotalPaymentsByProject() {
+            // Fetch and total payments
+            var selectedProjectId = $('#ProjectId').val();
+            $.ajax({
+                url: '/Home/GetTotalPaidPaymentByProject',
+                type: 'GET',
+                data: { projectId: selectedProjectId },
+                success: function (data) {
+                    $('#paymentCount').text('Rs' + ' ' + data.count);
+                },
+                error: function () {
+                    $('#paymentCount').text('Error fetching count');
+                }
+            });
+        }
+
+        // Function to open Transfer and Refund cards in a popup
+        function openTransferAndRefundCards() {
+            // Fetch Transfer and Refund counts
+            $.ajax({
+                url: '/Home/GetTransferedRegistrationCount',
+                type: 'GET',
+                success: function (transferData) {
+                    $.ajax({
+                        url: '/Home/GetRefundRegistrationCount',
+                        type: 'GET',
+                        success: function (refundData) {
+                            // You can customize the content of Transfer and Refund cards
+                            var transferCard = '<div class="card bg-warning text-white text-center">' +
+                                '<h5 class="card-title">Transfered Inventory</h5>' +
+                                '<p class="card-text">Count: ' + transferData.count + '</p>' +
+                                '</div>';
+
+                            var refundCard = '<div class="card bg-danger text-white text-center">' +
+                                '<h5 class="card-title">Refunded Inventory</h5>' +
+                                '<p class="card-text">Count: ' + refundData.count + '</p>' +
+                                '</div>';
+
+                            // Append Transfer and Refund cards to the popup
+                            $('#popupCards').html('<div class="col-md-6">' + transferCard + '</div>' +
+                                '<div class="col-md-6">' + refundCard + '</div>');
+
+                            // Open the modal
+                            $('#myModal').modal('show');
+                        },
+                        error: function () {
+                            alert('Error fetching refund count');
+                        }
+                    });
+                },
+                error: function () {
+                    alert('Error fetching transfer count');
+                }
+            });
+        }
+
+        function printCard(icon) {
+
+            var card = icon.closest('.card');
+
+            console.log('Printing card:', card);
+        }
+
+
+      function openPaymentsModal() {
+          var selectedProjectId = $('#ProjectId').val();
+          console.log('selected projectId for modal : ', selectedProjectId);
+          
+        // Make an AJAX call to fetch detailed paid amounts for Payments modal
+        $.ajax({
+            url: '/Home/GetDetailedPaidAmounts',
+            type: 'GET',
+            data: { projectId: selectedProjectId },
+            success: function (data) {
+                // Populate the Payments modal with the received data
+                var modalBodyHtml = '<table class="table">' +
+                    '<thead>' +
+                    '<tr>' +
+                    '<th scope="col">Payment Type</th>' +
+                    '<th scope="col">Amount</th>' +
+                    '</tr>' +
+                    '</thead>' +
+                    '<tbody>' +
+                    '<tr>' +
+                    '<td>Plot Payments</td>' +
+                    '<td>' + data.paidAmount +
+                    '<a href="@Url.Action("PaymentHistoryList","PaymentHistory")" class="btn btn-primary btn-sm ml-2">Details</a>' +
+                    '</td>' +
+                    '</tr>' +
+                    '<tr>' +
+                    '<td>Refund Fee</td>' +
+                    '<td>' + data.refundFee + '</td>' +
+                    '</tr>' +
+                    '<tr>' +
+                    '<td>Transfer Fee</td>' +
+                    '<td>' + data.transferFee + '</td>' +
+                    '</tr>' +
+                    '</tbody>' +
+                    '</table>';
+
+                // Set the content in the Payments modal body
+                $('#paymentsModal').find('.modal-body').html(modalBodyHtml);
+
+                // Show the Payments modal
+                $('#paymentsModal').modal('show');
+            },
+            error: function () {
+                alert('Error fetching detailed paid amounts for Payments');
+            }
+        });
+    }
+
+    </script>
+
+</body>
+</html>

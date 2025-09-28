@@ -1,0 +1,259 @@
+﻿@model Property_Management_System.Models.Users
+
+@{
+    ViewBag.Title = "Edit User";
+}
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+</head>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Edit User</h2>
+
+    <form id="userForm">
+        <input type="hidden" id="CurrentPicture" value="@Model.Picture" />
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="User_Fname">First Name:</label>
+                <input type="text" class="form-control" id="User_Fname" name="User_Fname" maxlength="50" value="@Model.User_Fname">
+            </div>
+
+            <div class="form-group col-md-6">
+                <label for="User_Lname">Last Name:</label>
+                <input type="text" class="form-control" id="User_Lname" name="User_Lname" maxlength="50" value="@Model.User_Lname">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="User_Phone">Phone:</label>
+                <input type="text" class="form-control" id="User_Phone" name="User_Phone" maxlength="15" value="@Model.User_Phone">
+            </div>
+
+            <div class="form-group col-md-6">
+                <label for="User_Gender">Gender:</label>
+                <select class="form-control" id="User_Gender" name="User_Gender">
+                    <option value="Male" @(Model.User_Gender == "Male" ? "selected" : "")>Male</option>
+                    <option value="Female" @(Model.User_Gender == "Female" ? "selected" : "")>Female</option>
+                    <option value="Other" @(Model.User_Gender == "Other" ? "selected" : "")>Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Role_Id">Role:</label>
+            <select class="form-control" id="Role_Id" name="Role_Id"></select>
+        </div>
+
+        <div class="form-group">
+            <label for="User_Email">Email:</label>
+            <input type="email" class="form-control" id="User_Email" name="User_Email" maxlength="150" value="@Model.User_Email">
+        </div>
+
+        <div class="form-group">
+            <label for="User_Address">Address:</label>
+            <textarea class="form-control" id="User_Address" name="User_Address" rows="3" maxlength="150">@Model.User_Address</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="User_Picture">Profile Picture:</label>
+            <div class="custom-file">
+                <input type="file" class="custom-file-input" id="User_Picture" name="User_Picture" onchange="previewImage(this)">
+                <label class="custom-file-label" for="User_Picture">Choose file</label>
+            </div>
+            <!-- Display the current profile picture if available -->
+            @if (!string.IsNullOrEmpty(Model.Picture))
+            {
+                <div class="mt-3">
+                    <img id="preview" src="~/Userpictures/@Model.Picture" alt="Current Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                </div>
+            }
+        </div>
+
+        <button type="button" onclick="updateUser()" class="btn btn-primary mt-3">
+            <span id="spinner" style="display:none;"><i class="fa fa-spinner fa-spin"></i>&nbsp;</span>
+            Update User
+        </button>
+    </form>
+</div>
+
+<!-- SweetAlert2 Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+
+
+        $('.custom-file-input').on('change', function () {
+            var fileName = $(this).val().split('\\').pop();
+            $(this).next('.custom-file-label').html(fileName);
+        });
+
+        var currentPicturePath = $('#CurrentPicture').val();
+        console.log('picture path', currentPicturePath);
+
+        $('#User_Picture').text(currentPicturePath);
+
+        // Load roles from server
+        $.ajax({
+            url: '/Users/GetRoles',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var roleDropdown = $('#Role_Id');
+                roleDropdown.empty();
+                $.each(data, function (key, entry) {
+                    roleDropdown.append($('<option></option>').attr('value', entry.Role_Id).text(entry.Role_Name));
+                });
+                // Set the selected role for the user being edited
+                roleDropdown.val("@Model.Role_Id");
+            },
+            error: function () {
+                console.error('Failed to load roles.');
+            }
+        });
+    });
+
+    function updateUser() {
+        var userId = "@Model.User_Id";
+        var fname = $('#User_Fname').val();
+        var lname = $('#User_Lname').val();
+        var phone = $('#User_Phone').val();
+        var gender = $('#User_Gender').val();
+        var role = $('#Role_Id').val();
+        var email = $('#User_Email').val();
+        var address = $('#User_Address').val();
+
+        // Check if any field is empty
+        if (!fname || !lname || !phone || !gender || !role || !email || !address) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please fill in all fields.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if any field is empty
+        }
+
+
+
+        var user = {
+            User_Id: userId,
+            User_Fname: fname,
+            User_Lname: lname,
+            User_Phone: phone,
+            User_Gender: gender,
+            Role_Id: role,
+            User_Email: email,
+            User_Address: address
+        };
+
+
+        // Validate email format using a regular expression
+        var emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailRegex.test(email)) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please enter a valid email address.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if email format is invalid
+        }
+
+        // Capture selected file
+        var pictureInput = $('#User_Picture')[0];
+        var picture = pictureInput.files[0];
+
+        console.log('picture', picture);
+
+
+        if (!pictureInput || !picture) {
+            // Display an error alert using SweetAlert2
+            Swal.fire({
+                title: 'Error!',
+                text: 'Please choose a profile picture.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            return; // Stop execution if no profile picture is selected
+        }
+
+
+        // Create a FormData object to send data including the file
+        var formData = new FormData();
+        formData.append('User_Id', user.User_Id);
+        formData.append('User_Fname', user.User_Fname);
+        formData.append('User_Lname', user.User_Lname);
+        formData.append('User_Phone', user.User_Phone);
+        formData.append('User_Gender', user.User_Gender);
+        formData.append('Role_Id', user.Role_Id);
+        formData.append('User_Email', user.User_Email);
+        formData.append('User_Address', user.User_Address);
+        formData.append('Picture', picture);
+
+
+        console.log('formdata', formData);
+        // Perform AJAX call to update user
+        $.ajax({
+            url: '/Users/EditUser',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (result) {
+                if (result.success) {
+                    // Display success alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Success!',
+                        text: 'User Updated Successfully!',
+                        icon: 'success',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        // Redirect or perform other actions after successful update
+                        window.location.href = '/Users/ListAllUsers';
+                    });
+                } else {
+                    // Display error alert using SweetAlert2
+                    Swal.fire({
+                        title: 'Error!',
+                        text: result.message,
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            },
+            error: function (error) {
+                console.error('Failed to update user:', error);
+                // Handle error, e.g., show an error message
+            }
+        });
+    }
+
+
+    function previewImage(input) {
+        var preview = document.getElementById('preview');
+        var file = input.files[0];
+        var reader = new FileReader();
+
+        reader.onloadend = function () {
+            preview.src = reader.result;
+            preview.style.display = 'block';
+        };
+
+        if (file) {
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+    }
+</script>
+
+

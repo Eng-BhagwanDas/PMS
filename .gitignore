@@ -1,0 +1,38 @@
+# .NET build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+
+# NuGet packages
+*.nupkg
+.nuget/
+packages/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.iml
+
+# Rider files
+.idea/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Runtime data
+appsettings.Development.json
+appsettings.Local.json
+*.db
+*.mdf
+*.ldf

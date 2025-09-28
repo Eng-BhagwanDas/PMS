@@ -1,0 +1,345 @@
+﻿
+@{
+    ViewBag.Title = "Phase";
+}
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+
+
+
+
+<style>
+
+    .customedit {
+        background: url(../../Images/EditIcon2.png);
+        background-repeat: no-repeat;
+        height:20px;
+        width:20px;
+        border:none;
+        background-size:cover;
+    }
+
+    .customdelete {
+        background: url(../../Images/deleteIcon.png);
+        background-repeat: no-repeat;
+        height: 20px;
+        width: 20px;
+        border: none;
+        background-size: cover;
+        margin-left:6px;
+    }
+
+    .customview {
+        background: url(../../Images/ViewIconFinal.png);
+        background-repeat: no-repeat;
+        height: 20px;
+        width: 20px;
+        border: none;
+        background-size: cover;
+        margin-left: 6px;
+    }
+
+</style>
+    
+
+
+
+
+
+
+<script>
+
+    $(document).ready(function () {
+        loadPhaseData();
+
+        $('#search').keyup(function () {
+            search_table($(this).val());
+        });
+        function search_table(value) {
+            $('#tab tr').each(function () {
+                var found = 'false';
+                $(this).each(function () {
+                    if ($(this).text().toLowerCase().indexOf(value.toLowerCase()) >= 0) {
+                        found = 'true';
+                    }
+                });
+                if (found == 'true') {
+                    $(this).show();
+                }
+                else {
+                    $(this).hide();
+                }
+            });
+        }
+
+
+
+    });
+
+
+
+
+
+
+
+    //Add Data Function
+    function Add() {
+
+        var PhaseObj = {
+            PhaseName: $('#Phase').val(),
+            PhaseDescription: $('#Description').val(),
+            ProjectId: $('#ddlProject').val(),
+            CreatedBy: @Session["UserID"].ToString(),
+        };
+        $.ajax({
+            url: "/Project/AddPhase",
+            data: JSON.stringify(PhaseObj),
+            type: "POST",
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (result) {
+                loadPhaseData();
+                $('#myModal').modal('hide');
+            },
+            error: function (errormessage) {
+                alert(errormessage.responseText);
+            }
+        });
+    }
+
+    //Function for getting the Data Based upon Employee ID
+    function GetPhaseByID(ID) {
+
+        $.ajax({
+            url: "/Project/GetPhaseByID/" + ID,
+            typr: "GET",
+            contentType: "application/json;charset=UTF-8",
+            dataType: "json",
+            success: function (result) {
+
+
+                console.log(result[0].PhaseId);
+
+
+
+                $('#PhaseID').val(result[0].PhaseId);
+                $('#Phase').val(result[0].PhaseName);
+                $('#Description').val(result[0].PhaseDescription);
+
+
+                var s = '<option value="' + result[0].ProjectId + '">' + result[0].ProjectName + '</option>';
+
+                $("#ddlProject").html(s);
+
+
+                $('#myModal').modal('show');
+                $('#btnUpdate').show();
+                $('#btnAdd').hide();
+
+
+            },
+            error: function (errormessage) {
+                alert(errormessage.responseText);
+            }
+        });
+        return false;
+    }
+
+    //function for updating employee's record
+    function Update() {
+
+        var PhaseObj = {
+            PhaseId:$('#PhaseID').val(),
+            PhaseName: $('#Phase').val(),
+            PhaseDescription: $('#Description').val(),
+            ProjectId: $('#ddlProject').val(),
+            ModifiedBy: @Session["UserID"].ToString(),
+        };
+
+
+        $.ajax({
+            url: "/Project/UpdatePhase",
+            data: JSON.stringify(PhaseObj),
+            type: "POST",
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (result) {
+                loadPhaseData();
+                $('#myModal').modal('hide');
+                $('#PhaseID').val("");
+                $('#Phase').val("");
+                $('#Description').val("");
+
+            },
+            error: function (errormessage) {
+                alert(errormessage.responseText);
+            }
+        });
+    }
+
+    //function for deleting employee's record
+    function Delele(ID) {
+        var ans = confirm("Are you sure you want to delete this Record?");
+        if (ans) {
+            $.ajax({
+                url: "/Home/Delete/" + ID,
+                type: "POST",
+                contentType: "application/json;charset=UTF-8",
+                dataType: "json",
+                success: function (result) {
+                    loadData();
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        }
+    }
+
+
+
+
+
+
+    function clearTextBox() {
+
+        $.ajax({
+            url: "/Project/GetAllProjects",
+            type: "GET",
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (data) {
+                var s = '<option value="-1">--------Select Project--------</option>';
+                for (var i = 0; i < data.length; i++) {
+                    console.log(data[i])
+                    s += '<option value="' + data[i].ProjectId + '">' + data[i].ProjectName + '</option>';
+                }
+                $("#ddlProject").html(s);
+            }
+        });
+
+
+        $('#EmployeeID').val("");
+        $('#Name').val("");
+        $('#Age').val("");
+        $('#State').val("");
+        $('#Country').val("");
+        $('#btnUpdate').hide();
+        $('#btnAdd').show();
+
+    }
+
+    function loadPhaseData() {
+        $.ajax({
+            url: "/Project/LoadPhaseData",
+            type: "GET",
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (result) {
+                var html = '';
+                $.each(result, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + item.PhaseId + '</td>';
+                    html += '<td>' + item.PhaseName + '</td>';
+                    html += '<td>' + item.PhaseDescription + '</td>';
+                    html += '<td>' + item.ProjectName + '</td>';
+                    html += '<td>' + item.CreatedBy + '</td>';
+                    html += '<td><button type="button" class="customedit" onclick="return GetPhaseByID(' + item.PhaseId + ')"></button><button type="button" class="customdelete" onclick="Delele(' + item.PhaseId + ')"></button><button type="button" class="customview" onclick="Delele(' + item.PhaseId + ')"></button></td>';
+                    html += '</tr>';
+                });
+                $('.tbody').html(html);
+            },
+            error: function (errormessage) {
+                alert(errormessage.responseText);
+            }
+        });
+    }
+
+
+
+
+</script>
+
+
+
+    <div class="container">
+        <h2>Phases Details</h2>
+
+
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal" onclick="clearTextBox();">Add New Phase</button><br /><br />
+                                                                                                                                                             <div>
+                                                                                                                                                                 <input type="text" id="search"
+                                                                                                                                                                        class="form-control border-1 shadow-none"
+                                                                                                                                                                        placeholder="Search..."
+                                                                                                                                                                        aria-label="Search..." />
+                                                                                                                                                             </div>
+                                                                                                                                                             
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                    </th>
+                    <th>
+                        Phase
+                    </th>
+                    <th>
+                        Description
+                    </th>
+                    <th>
+                        Project
+                    </th>
+                    <th>
+                        CreatedBy
+                    </th>
+                    <th>
+                        Action
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="tbody" id="tab">
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">×</button>
+                    <h4 class="modal-title" id="myModalLabel">Add New Phase</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+
+                        <div class="form-group">
+                            <label for="PhaseID">Phase ID</label>
+                            <input type="text" class="form-control" id="PhaseID" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Name">Select Project</label>
+                            <select id="ddlProject" class="form-control">
+                            </select>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="Age">Phase</label>
+                            <input type="text" class="form-control" id="Phase" placeholder="Phase" />
+                        </div>
+                        <div class="form-group">
+                            <label for="State">Description</label>
+                            <input type="text" class="form-control" id="Description" placeholder="Description" />
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btnAdd" onclick="return Add();">Add</button>
+                    <button type="button" class="btn btn-primary" id="btnUpdate" style="display:none;" onclick="Update();">Update</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>

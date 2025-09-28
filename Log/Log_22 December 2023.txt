@@ -1,0 +1,142 @@
+22/12/2023 15:20:51 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:20:51 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:20:51 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:20:51 : Error:An error occurred: SqlDateTime overflow. Must be between 1/1/1753 12:00:00 AM and 12/31/9999 11:59:59 PM.
+22/12/2023 15:33:43 : Info:Entering Method GetUserDetails
+22/12/2023 15:34:32 : Info:Entering Method Print_Report
+22/12/2023 15:34:32 : Info:Entered try block print report action
+22/12/2023 15:34:32 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:34:32 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:34:32 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:34:32 : Info:Reading payment details from the database
+22/12/2023 15:34:32 : Info:print list
+22/12/2023 15:34:32 : Info:Generated payment details for printing
+22/12/2023 15:34:32 : Error:An error occurred: Cannot redirect after HTTP headers have been sent.
+22/12/2023 15:34:32 : Info:Redirecting to Index action of HomeController
+22/12/2023 15:35:45 : Info:Entering Method GetUserDetails
+22/12/2023 15:36:01 : Info:Entering Method Print_Report
+22/12/2023 15:36:01 : Info:Entered try block print report action
+22/12/2023 15:36:01 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:01 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:01 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:01 : Info:Reading payment details from the database
+22/12/2023 15:36:01 : Info:print list
+22/12/2023 15:36:01 : Info:Generated payment details for printing
+22/12/2023 15:36:01 : Info:Redirecting to Index action of HomeController
+22/12/2023 15:36:02 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:02 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:02 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:36:02 : Info:Reading payment details from the database
+22/12/2023 15:36:02 : Info:print list
+22/12/2023 15:38:58 : Info:Entering Method GetUserDetails
+22/12/2023 15:39:13 : Info:Entering Method Print_Report
+22/12/2023 15:39:13 : Info:Entered try block print report action
+22/12/2023 15:39:13 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:13 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:13 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:13 : Info:Reading payment details from the database
+22/12/2023 15:39:13 : Info:print list
+22/12/2023 15:39:13 : Info:Generated payment details for printing
+22/12/2023 15:39:13 : Info:Redirecting to Index action of HomeController
+22/12/2023 15:39:14 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:14 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:14 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 15:39:14 : Info:Reading payment details from the database
+22/12/2023 15:39:14 : Info:print list
+22/12/2023 16:03:06 : Info:Entering Method GetUserDetails
+22/12/2023 16:19:59 : Info:Entering Method GetUserDetails
+22/12/2023 16:34:17 : Info:Entering Method GetUserDetails
+22/12/2023 16:41:33 : Info:Entering Method GetUserDetails
+22/12/2023 16:50:51 : Info:Entering Method GetUserDetails
+22/12/2023 17:31:28 : Info:Entering Method GetUserDetails
+22/12/2023 17:36:26 : Info:Entering Method GetUserDetails
+22/12/2023 17:39:14 : Info:Entering Method GetUserDetails
+22/12/2023 17:47:54 : Info:Entering Method GetUserDetails
+22/12/2023 18:08:22 : Info:Entering Method GetUserDetails
+22/12/2023 18:26:03 : Info:Entering Method Print_Report
+22/12/2023 18:26:03 : Info:Entered try block print report action
+22/12/2023 18:26:03 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:03 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:03 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:03 : Info:Reading payment details from the database
+22/12/2023 18:26:03 : Info:print list
+22/12/2023 18:26:03 : Info:Generated payment details for printing
+22/12/2023 18:26:03 : Info:Redirecting to Index action of HomeController
+22/12/2023 18:26:04 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:04 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:04 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:26:04 : Info:Reading payment details from the database
+22/12/2023 18:26:04 : Info:print list
+22/12/2023 18:28:22 : Info:Entering Method GetUserDetails
+22/12/2023 18:28:46 : Info:Entering Method Print_Report
+22/12/2023 18:28:46 : Info:Entered try block print report action
+22/12/2023 18:28:46 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:46 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:46 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:46 : Info:Reading payment details from the database
+22/12/2023 18:28:46 : Info:print list
+22/12/2023 18:28:46 : Info:Generated payment details for printing
+22/12/2023 18:28:46 : Info:Redirecting to Index action of HomeController
+22/12/2023 18:28:47 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:47 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:47 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:28:47 : Info:Reading payment details from the database
+22/12/2023 18:28:47 : Info:print list
+22/12/2023 18:29:58 : Info:Entering Method GetUserDetails
+22/12/2023 18:30:12 : Info:Entering Method Print_Report
+22/12/2023 18:30:12 : Info:Entered try block print report action
+22/12/2023 18:30:12 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:12 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:12 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:12 : Info:Reading payment details from the database
+22/12/2023 18:30:12 : Info:print list
+22/12/2023 18:30:12 : Info:Generated payment details for printing
+22/12/2023 18:30:12 : Info:Redirecting to Index action of HomeController
+22/12/2023 18:30:14 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:14 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:14 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:30:14 : Info:Reading payment details from the database
+22/12/2023 18:30:14 : Info:print list
+22/12/2023 18:53:31 : Info:Entering Method GetUserDetails
+22/12/2023 18:53:53 : Info:Entering Method Print_Report
+22/12/2023 18:53:53 : Info:Entered try block print report action
+22/12/2023 18:53:53 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:53 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:53 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:53 : Info:Reading payment details from the database
+22/12/2023 18:53:53 : Info:print list
+22/12/2023 18:53:53 : Info:Generated payment details for printing
+22/12/2023 18:53:53 : Info:Redirecting to Index action of HomeController
+22/12/2023 18:53:54 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:54 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:54 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 18:53:54 : Info:Reading payment details from the database
+22/12/2023 18:53:54 : Info:print list
+22/12/2023 19:26:08 : Info:Entering Method GetUserDetails
+22/12/2023 19:37:03 : Info:Entering Method GetUserDetails
+22/12/2023 19:40:52 : Info:Entering Method GetUserDetails
+22/12/2023 19:47:31 : Info:Entering Method GetUserDetails
+22/12/2023 19:48:39 : Info:Entering Method Print_Report
+22/12/2023 19:48:39 : Info:Entered try block print report action
+22/12/2023 19:48:39 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:39 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:39 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:39 : Info:Reading payment details from the database
+22/12/2023 19:48:39 : Info:print list
+22/12/2023 19:48:39 : Info:Generated payment details for printing
+22/12/2023 19:48:39 : Info:Redirecting to Index action of HomeController
+22/12/2023 19:48:40 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:40 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:40 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+22/12/2023 19:48:40 : Info:Reading payment details from the database
+22/12/2023 19:48:40 : Info:print list
+22/12/2023 20:03:42 : Info:Entering Method GetUserDetails
+22/12/2023 20:16:20 : Info:Entering Method GetUserDetails
+22/12/2023 20:23:06 : Info:Entering Method GetUserDetails
+22/12/2023 20:26:10 : Info:Entering Method GetUserDetails
+22/12/2023 20:36:57 : Info:Entering Method GetUserDetails
+22/12/2023 20:43:17 : Info:Entering Method GetUserDetails
+22/12/2023 21:52:51 : Info:Entering Method GetUserDetails
+22/12/2023 22:21:25 : Info:Entering Method GetUserDetails
+22/12/2023 22:27:15 : Info:Entering Method GetUserDetails
+22/12/2023 22:30:40 : Info:Entering Method UploadRegistrationDataToDb

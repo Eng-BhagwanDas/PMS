@@ -1,0 +1,75 @@
+21/12/2023 14:24:27 : Info:Entering Method GetUserDetails
+21/12/2023 14:27:04 : Info:Entering Method GetUserDetails
+21/12/2023 14:46:36 : Info:Entering Method GetUserDetails
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:49:26 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 14:52:51 : Info:Entering Method GetUserDetails
+21/12/2023 14:55:05 : Info:Entering Method GetUserDetails
+21/12/2023 14:56:53 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 15:05:58 : Info:Entering Method GetUserDetails
+21/12/2023 15:09:16 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 15:11:42 : Info:Entering Method GetUserDetails
+21/12/2023 15:22:31 : Info:Entering Method GetUserDetails
+21/12/2023 16:22:58 : Info:Entering Method GetUserDetails
+21/12/2023 16:23:42 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 16:28:19 : Info:Entering Method GetUserDetails
+21/12/2023 16:29:55 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 16:48:15 : Info:Entering Method GetUserDetails
+21/12/2023 16:56:55 : Info:Entering Method GetUserDetails
+21/12/2023 17:02:11 : Info:Entering Method GetUserDetails
+21/12/2023 17:49:46 : Info:Entering Method GetUserDetails
+21/12/2023 17:50:44 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 18:12:17 : Info:Entering Method GetUserDetails
+21/12/2023 18:14:49 : Info:Entering Method GetUserDetails
+21/12/2023 18:16:18 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 18:43:43 : Info:Entering Method GetUserDetails
+21/12/2023 18:46:27 : Info:Entering Method UploadRegistrationDataToDb
+21/12/2023 19:38:25 : Info:Entering Method GetUserDetails
+21/12/2023 19:42:36 : Info:Entering Method GetUserDetails
+21/12/2023 20:33:18 : Info:Entering Method GetUserDetails
+21/12/2023 20:35:35 : Info:Entering Method GetUserDetails
+21/12/2023 20:35:58 : Info:Entering Method Print_Report
+21/12/2023 20:35:58 : Info:Entered try block print report action
+21/12/2023 20:35:58 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:35:58 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:35:58 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:35:59 : Info:Reading payment details from the database
+21/12/2023 20:35:59 : Info:print list
+21/12/2023 20:35:59 : Info:Generated payment details for printing
+21/12/2023 20:36:03 : Info:Redirecting back to the previous page
+21/12/2023 20:48:41 : Info:Entering Method GetUserDetails
+21/12/2023 20:49:15 : Info:Entering Method Print_Report
+21/12/2023 20:49:15 : Info:Entered try block print report action
+21/12/2023 20:49:15 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:49:15 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:49:15 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 20:49:15 : Info:Reading payment details from the database
+21/12/2023 20:49:15 : Info:print list
+21/12/2023 20:49:15 : Info:Generated payment details for printing
+21/12/2023 20:49:15 : Info:Entered print report method 
+21/12/2023 20:49:15 : Info:report generatedC:\\Property Management System\\Property Management System\\Reports\\PaymentHistoryReport.rdlc
+21/12/2023 20:49:15 : Info:Entered Export method 
+21/12/2023 20:49:23 : Info:Entered Print method 
+21/12/2023 20:49:23 : Info:Entered else Block 
+21/12/2023 20:49:23 : Info:Printing the Document
+21/12/2023 20:49:24 : Info:Redirecting back to the previous page
+21/12/2023 21:59:08 : Info:Entering Method GetUserDetails
+21/12/2023 21:59:24 : Info:Entering Method Print_Report
+21/12/2023 21:59:24 : Info:Entered try block print report action
+21/12/2023 21:59:24 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 21:59:24 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 21:59:24 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+21/12/2023 21:59:25 : Info:Reading payment details from the database
+21/12/2023 21:59:25 : Info:print list
+21/12/2023 21:59:25 : Info:Generated payment details for printing
+21/12/2023 21:59:25 : Info:Entered print report method 
+21/12/2023 21:59:25 : Info:report generatedC:\\Property Management System\\Property Management System\\Reports\\PaymentHistoryReport.rdlc
+21/12/2023 21:59:25 : Info:Entered Export method 
+21/12/2023 21:59:29 : Info:Entered Print method 
+21/12/2023 21:59:29 : Info:Entered else Block 
+21/12/2023 21:59:29 : Info:Printing the Document
+21/12/2023 21:59:31 : Info:Redirecting back to the previous page

@@ -1,0 +1,177 @@
+﻿@model Property_Management_System.Models.Registration
+
+@{
+    ViewBag.Title = "Edit Registration";
+}
+
+<h2>Add Registration</h2>
+
+@using (Html.BeginForm("EditRegistration", "Registration", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+
+        @Html.HiddenFor(model => model.ModifiedBy, new { @class = " form-control", @Value = Session["username"], @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.ModifiedBy, "", new { @class = "text-danger" })
+    </div>
+
+
+    <div>
+        @Html.HiddenFor(model => model.Reg_Id)
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <label for="projectDropdown" class="form-label">Select Project:</label>
+            <select class="form-control" id="projectDropdown"></select>
+            @*<div>Selected Project ID: <span id="selectedProjectId"></span></div>*@
+            @Html.HiddenFor(model => model.Project_Id, new { @id = "selectedProjectIdInput" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.RegNumber)
+        @Html.TextBoxFor(model => model.RegNumber, new { @class = "form-control", placeholder = "Enter Registration Number", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.RegNumber, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AppNumber)
+        @Html.TextBoxFor(model => model.AppNumber, new { @class = "form-control", placeholder = "Enter Application Number", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.AppNumber, "", new { @class = "text-danger" })
+    </div>
+
+
+    <!-- Render dropdowns to select from available lists -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Cust_ID)
+        @Html.DropDownListFor(model => model.Cust_ID, ViewBag.Customers as SelectList, "Select Customer", new { @class = "form-control"  , @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Cust_ID, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.CategoryId)
+        @Html.DropDownList("CategoryId", ViewBag.Categories as SelectList, "Select Category", new { @class = "form-control", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.TypeId)
+        @Html.DropDownList("TypeId", ViewBag.Types as SelectList, "Select Type", new { @class = "form-control", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.TypeId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Inventory_ID)
+        @Html.TextBoxFor(model => model.Inventory_ID, new { @class = "form-control", id = "inventoryDropdown", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Inventory_ID, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.inventoryname)
+        @Html.TextBoxFor(model => model.inventoryname, new { @class = "form-control", id = "inventoryDropdown", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.inventoryname, "", new { @class = "text-danger" })
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Description)
+        @Html.TextAreaFor(model => model.Description, new { @class = "form-control", placeholder = "Enter Description" })
+        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DownPayment)
+        @Html.TextBoxFor(model => model.DownPayment, new { @class = "form-control", placeholder = "Enter DownPayment", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.DownPayment, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Reg_date)
+        @Html.TextBoxFor(model => model.Reg_date, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(model => model.Reg_date, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
+}
+
+
+<script>
+    $(document).ready(function () {
+
+
+      $.ajax({
+            url: '@Url.Action("GetProjectsList", "Inventory")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (projects) {
+                populateProjectDropdown(projects);
+            },
+            error: function (errormessage) {
+                console.log(errormessage.responseText);
+            }
+        });
+
+        function populateProjectDropdown(projects) {
+            var projectDropdown = $('#projectDropdown');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project'));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+
+            // Get the selected project ID from the hidden field
+            var selectedProjectId = $('#selectedProjectIdInput').val();
+
+
+            if (selectedProjectId) {
+                projectDropdown.val(selectedProjectId);
+                $('#selectedProjectId').text(selectedProjectId);
+            }
+
+            projectDropdown.on('change', function () {
+                var selectedProjectId = $(this).val();
+                $('#selectedProjectId').text(selectedProjectId);
+                $('#selectedProjectIdInput').val(selectedProjectId);
+            });
+        }
+
+
+
+
+        var allInventories = @Html.Raw(Json.Encode(ViewBag.AllInventories));
+
+        $('#CategoryId, #TypeId').change(function () {
+            var selectedCategoryId = $('#CategoryId').val();
+            var selectedTypeId = $('#TypeId').val();
+
+            // Filter inventories based on selected CategoryId and TypeId
+            var filteredInventories = allInventories.filter(function (inventory) {
+                return inventory.CategoryId == selectedCategoryId && inventory.TypeId == selectedTypeId;
+            });
+
+            // Update the dropdown with filtered inventories
+            updateInventoryDropdown(filteredInventories);
+        });
+
+        function updateInventoryDropdown(inventories) {
+            var dropdown = $('#inventoryDropdown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Inventory'));
+
+            // Add filtered inventories to the dropdown
+            inventories.forEach(function (inventory) {
+                var displayText = inventory.Number + ' | ' + inventory.Size_SqFt;
+                dropdown.append($('<option>').val(inventory.Inventory_ID).text(displayText));
+            });
+        }
+    });
+</script>

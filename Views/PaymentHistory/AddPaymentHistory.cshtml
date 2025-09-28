@@ -1,0 +1,229 @@
+﻿
+
+@model Property_Management_System.Models.PaymentHistory
+
+@{
+    ViewBag.Title = "Add Payment History";
+}
+
+<h2>Add Payment History</h2>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<style>
+    .amount-tag {
+        display: inline-block;
+        padding: 5px 10px;
+        margin: 0 5px;
+        font-weight: bold;
+        border-radius: 5px;
+    }
+
+
+    .total-amount-tag {
+        background-color: #3498db; /* Blue color */
+        color: #fff; /* White text */
+    }
+
+    #loader {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 1000;
+    }
+
+    #loader-text {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .loader-container {
+        display: inline-block;
+        position: relative;
+        width: 40px;
+        height: 40px;
+    }
+
+    .loader-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+
+<div id="loader">
+    <div class="loader-container">
+        <div class="loader-spinner"></div>
+    </div>
+    <div id="loader-text">Payment in Progress</div>
+</div>
+
+
+<div>
+
+    <span id="wallet_amount" class="amount-tag total-amount-tag" readonly></span>
+</div>
+@using (Html.BeginForm("AddPaymentHistory", "PaymentHistory", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.RegNumber)
+        @Html.TextBoxFor(model => model.RegNumber, new { @class = "form-control", placeholder = "Registration Number", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.RegNumber, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.HiddenFor(model => model.Cust_ID, new { @class = "form-control", id = "cust_id", placeholder = "Customer ID", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Cust_ID, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name)
+        @Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Customer ID", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.HiddenFor(model => model.Inventory_Id, new { @class = "form-control", placeholder = "Customer ID", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Inventory_Id, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Inventorydetail)
+        @Html.TextBoxFor(model => model.Inventorydetail, new { @class = "form-control", placeholder = "Customer ID", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Inventorydetail, "", new { @class = "text-danger" })
+    </div>
+
+    @*<div class="form-group">
+            @Html.LabelFor(model => model.PaymentType_Id)
+            @Html.DropDownList("PaymentType_Id", ViewBag.PaymentTypes as SelectList, "Select Payment Type", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.PaymentType_Id, "", new { @class = "text-danger" })
+        </div>*@
+
+    @*<div class="form-group">
+            @Html.LabelFor(model => model.PaymentType_Id)
+            @Html.DropDownListFor(model => model.PaymentType_Id, ViewBag.PaymentTypes as SelectList, "Select Payment Type", new { @class = "form-control", data_val_required = "Please select payment type" })
+            @Html.ValidationMessageFor(model => model.PaymentType_Id, "", new { @class = "text-danger" })
+        </div>*@
+
+    <div class="form-group">
+        <label>Amount To Be Paid</label>
+        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", id = "txt_amount", placeholder = "Enter DownPayment", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Received Amount</label>
+        @Html.TextBoxFor(model => model.PaidAmount, new { @class = "form-control", id = "txt_received_amount", placeholder = "Enter Received Payment" })
+        @Html.ValidationMessageFor(model => model.PaidAmount, "", new { @class = "text-danger" })
+    </div>
+
+    @*<div class="mb-3">
+            <label class="col-form-label">Received Amount</label>
+            <input class="form-control" type="number" name="received_amount" id="txt_received_amount" />
+        </div>*@
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.PaymentDate)
+        @Html.TextBoxFor(model => model.PaymentDate, DateTime.Now.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date", max = DateTime.Now.ToString("yyyy-MM-dd") })
+        @Html.ValidationMessageFor(model => model.PaymentDate, "", new { @class = "text-danger" })
+    </div>
+
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DueDate)
+        @Html.TextBoxFor(model => model.DueDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.DueDate, "", new { @class = "text-danger" })
+    </div>
+
+
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
+}
+
+
+
+<script>
+    $(document).ready(function () {
+        var custId = $('#cust_id').val();
+        getWalletAmount(custId);
+
+        function showLoader() {
+            $('#loader').show();
+        }
+
+        function hideLoader() {
+            $('#loader').hide();
+        }
+
+        // Function to fetch wallet amount using AJAX
+        function getWalletAmount(custId) {
+            $.ajax({
+                url: '/WalletDetails/GetWalletAmount',
+                type: 'POST',
+                data: { custId: custId },
+                success: function (walletAmount) {
+                    if (walletAmount !== null && walletAmount !== undefined) {
+                        console.log('Setting Remaining Amount value:', walletAmount);
+                        $('#wallet_amount').text('Wallet Amount: ' + walletAmount);
+                    } else {
+                        console.log('Invalid response from the server.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching wallet amount:', error);
+                }
+            });
+        }
+
+        $('form').submit(function (e) {
+            e.preventDefault();
+
+            var amountToBePaid = parseFloat($('#txt_amount').val());
+            var receivedAmount = parseFloat($('#txt_received_amount').val());
+            var walletAmount = parseFloat($('#wallet_amount').text().split(':')[1]);
+
+            if (isNaN(amountToBePaid) || isNaN(receivedAmount) || receivedAmount !== amountToBePaid) {
+                // Show SweetAlert2 message
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Received amount does not match the amount to be paid!',
+                });
+            } else if (receivedAmount > walletAmount) {
+                // Show SweetAlert2 message if received amount is greater than wallet amount
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Received amount cannot be greater than the wallet amount!',
+                });
+            } else {
+                showLoader();
+                // Proceed with form submission
+                this.submit();
+            }
+        });
+    });
+
+</script>
+

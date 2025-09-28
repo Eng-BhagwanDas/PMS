@@ -1,0 +1,28 @@
+1/15/2025 12:43:01 PM : Info:Entering Method Print_Report
+1/15/2025 12:43:01 PM : Info:Entered try block print report action
+1/15/2025 12:43:01 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:01 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:01 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:01 PM : Info:Reading payment details from the database
+1/15/2025 12:43:01 PM : Info:print list
+1/15/2025 12:43:01 PM : Info:Generated payment details for printing
+1/15/2025 12:43:01 PM : Info:Redirecting to Index action of HomeController
+1/15/2025 12:43:03 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:03 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:03 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:43:03 PM : Info:Reading payment details from the database
+1/15/2025 12:43:03 PM : Info:print list
+1/15/2025 12:49:18 PM : Info:Entering Method Print_Report
+1/15/2025 12:49:18 PM : Info:Entered try block print report action
+1/15/2025 12:49:18 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Reading payment details from the database
+1/15/2025 12:49:18 PM : Info:print list
+1/15/2025 12:49:18 PM : Info:Generated payment details for printing
+1/15/2025 12:49:18 PM : Info:Redirecting to Index action of HomeController
+1/15/2025 12:49:18 PM : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+1/15/2025 12:49:18 PM : Info:Reading payment details from the database
+1/15/2025 12:49:18 PM : Info:print list

@@ -1,0 +1,155 @@
+﻿@model List<Property_Management_System.Models.Booking>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 2%;
+        margin-top: 5%;
+        overflow-x: auto; /* Enable horizontal scrolling */
+    }
+
+    h2 {
+        color: black;
+        margin-bottom: 2%;
+    }
+
+    .input-group {
+        margin-bottom: 3%;
+    }
+
+    .form-control {
+        border-radius: 4px;
+    }
+
+    .table-container {
+        overflow-x: auto; /* Enable horizontal scrolling for the table */
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .thead-dark {
+        background-color: #138496;
+        color: #fff;
+    }
+
+    .btn-container {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 5px; /* Adjust as needed */
+    }
+
+    .btn-outline-primary {
+        color: #007bff;
+        border-color: #007bff;
+        margin-right: 5px; /* Adjust as needed */
+        margin-bottom: 5px; /* Adjust as needed */
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+    .badge-success {
+        background-color: #28a745;
+        color: #fff;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center mb-4">List of Bookings</h2>
+    <div class="input-group mb-3">
+        <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+    </div>
+    <div class="table-container">
+        <table style="border-radius: 8px;" class="table table-bordered">
+            <thead style="background-color: #01346b; color: #fff; ">
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Project Id</th>
+                    <th>Application Number</th>
+                    <th>Customer</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Description</th>
+                    <th>Booking Amount</th>
+                    <th>Booking Date</th>
+                    <th>Booking Status</th>
+
+                </tr>
+            </thead>
+            <tbody id="tab">
+                @foreach (var booking in Model)
+                {
+                    <tr>
+                        <td>@booking.BookingId</td>
+                        <td>@booking.Project_Id</td>
+                        <td>@booking.AppNumber</td>
+                        <td>@booking.Name</td>
+                        <td>@booking.CategoryName</td>
+                        <td>@booking.TypeName</td>
+                        <td>@booking.Size</td>
+                        <td>@booking.Description</td>
+                        <td>@booking.BookingAmount</td>
+                        <td>@booking.BookingDate.ToShortDateString()</td>
+                        <td>
+                            @if (!booking.Status)
+                            {
+                                <div class="d-flex">
+                                    <button class="btn btn-outline-primary btn-sm mr-1" onclick="registerBooking(@booking.BookingId)">Register</button>
+                                    <button class="btn btn-info btn-sm mr-1" onclick="location.href='@Url.Action("EditBooking", "Booking", new { id = booking.BookingId })'">Edit</button>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="location.href='@Url.Action("CancelBooking", "Booking", new { id = booking.BookingId })'">Cancel</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <span class="badge badge-success">Registered</span>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#search').keyup(function () {
+            search_table($(this).val());
+        });
+
+        function search_table(value) {
+            $('#tab tr').each(function () {
+                var found = false;
+                $(this).each(function () {
+                    if ($(this).text().toLowerCase().indexOf(value.toLowerCase()) >= 0) {
+                        found = true;
+                    }
+                });
+
+                found ? $(this).show() : $(this).hide();
+            });
+        }
+    });
+
+   function registerBooking(BookingId) {
+        
+    window.location.href = '@Url.Action("AddRegistration", "Registration")' + '?BookingId=' + BookingId;
+}
+
+</script>

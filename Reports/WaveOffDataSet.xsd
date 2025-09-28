@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="WaveOffDataSet" targetNamespace="http://tempuri.org/WaveOffDataSet.xsd" xmlns:mstns="http://tempuri.org/WaveOffDataSet.xsd" xmlns="http://tempuri.org/WaveOffDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="WaveOffDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="WaveOffDataSet" msprop:Generator_DataSetName="WaveOffDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DTWaveOff" msprop:Generator_RowEvHandlerName="DTWaveOffRowChangeEventHandler" msprop:Generator_RowDeletedName="DTWaveOffRowDeleted" msprop:Generator_RowDeletingName="DTWaveOffRowDeleting" msprop:Generator_RowEvArgName="DTWaveOffRowChangeEvent" msprop:Generator_TablePropName="DTWaveOff" msprop:Generator_RowChangedName="DTWaveOffRowChanged" msprop:Generator_RowChangingName="DTWaveOffRowChanging" msprop:Generator_TableClassName="DTWaveOffDataTable" msprop:Generator_RowClassName="DTWaveOffRow" msprop:Generator_TableVarName="tableDTWaveOff" msprop:Generator_UserTableName="DTWaveOff">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="RegNumber" msprop:Generator_ColumnPropNameInRow="RegNumber" msprop:Generator_ColumnPropNameInTable="RegNumberColumn" msprop:Generator_ColumnVarNameInTable="columnRegNumber" msprop:Generator_UserColumnName="RegNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="CustID" msprop:Generator_ColumnPropNameInRow="CustID" msprop:Generator_ColumnPropNameInTable="CustIDColumn" msprop:Generator_ColumnVarNameInTable="columnCustID" msprop:Generator_UserColumnName="CustID" type="xs:string" minOccurs="0" />
+              <xs:element name="CustomerName" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" msprop:Generator_ColumnVarNameInTable="columnCustomerName" msprop:Generator_UserColumnName="CustomerName" type="xs:string" minOccurs="0" />
+              <xs:element name="Status" msprop:Generator_ColumnPropNameInRow="Status" msprop:Generator_ColumnPropNameInTable="StatusColumn" msprop:Generator_ColumnVarNameInTable="columnStatus" msprop:Generator_UserColumnName="Status" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalWaveOff" msprop:Generator_ColumnPropNameInRow="TotalWaveOff" msprop:Generator_ColumnPropNameInTable="TotalWaveOffColumn" msprop:Generator_ColumnVarNameInTable="columnTotalWaveOff" msprop:Generator_UserColumnName="TotalWaveOff" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

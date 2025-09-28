@@ -1,0 +1,512 @@
+﻿
+
+<!--@{
+    ViewBag.Title = "Payment History List";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    h2 {
+        color: black;
+        margin-bottom: 20px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .thead-dark {
+        background-color: #138496;
+        color: #fff;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    .details-button {
+        margin-right: 5px;
+    }
+
+    /* Added styling for DataTables pagination */
+    #paymentHistoryTable_paginate {
+        float: right;
+    }
+
+    #paymentHistoryTable_info {
+        margin-top: 5px;
+        float: left;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center mb-4">Payment History List</h2>
+
+    <div class="input-group mb-3">
+        <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+    </div>-->
+
+    <!-- Add id to the table for DataTables to target -->
+    <!--<table id="paymentHistoryTable" class="table table-striped">
+        <thead style="background-color: #01346b; color: #fff;">
+            <tr>
+                <th>Registration Number</th>
+                <th>Total Amount</th>
+                <th>Latest Payment Date</th>
+                <th>Customer Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tab">
+           
+        </tbody>
+    </table>-->
+
+    <!-- Modal -->
+    <!--<div class="modal fade" id="paymentDetailsModal" tabindex="-1" role="dialog" aria-labelledby="paymentDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentDetailsModalLabel">Payment Details for <span id="regNumberPlaceholder"></span></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="paymentDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('.details-button').click(function () {
+        var regNumber = $(this).data('regnumber');
+        var custName = $(this).data('custname');
+        var totalPayments = $(this).data('totalpayments');
+
+        $('#regNumberPlaceholder').text(regNumber + " ( Total Payments: " + totalPayments + ")");
+
+        $.ajax({
+            url: '@Url.Action("GetPaymentDetails", "PaymentHistory")',
+            type: 'GET',
+            data: { regNumber: regNumber },
+            success: function (data) {
+                $('#paymentDetails').html(data);
+            },
+            error: function () {
+                alert('Error loading payment details.');
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('#paymentHistoryTable').DataTable({
+            "paging": true,
+            "lengthChange": false,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true
+        });
+
+        $('#search').keyup(function () {
+            $('#paymentHistoryTable').DataTable().search($(this).val()).draw();
+        });
+    });
+</script>-->
+
+
+
+
+
+@model List<Property_Management_System.Models.PaymentHistory>
+
+<!-- jQuery -->
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+
+<!-- DataTables JavaScript -->
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js" defer></script>
+
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .h2 {
+        color: #007bff;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .table {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .thead-dark {
+        background-color: #138496;
+        color: #fff;
+    }
+
+    .btn-outline-primary {
+        color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+
+    /* Customize button styles */
+    .btn-icon {
+        font-size: 14px; /* Adjust icon size */
+        margin-right: 5px;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out;
+        position: relative;
+        display: inline-block;
+    }
+
+        .btn-icon[title]:hover:after {
+            content: attr(title);
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Roboto', sans-serif;
+        }
+
+    .btn-details[title]:hover:after {
+        background-color: #28a745;
+    }
+
+    .btn-edit[title]:hover:after {
+        background-color: #007bff;
+    }
+
+    .btn-info[title]:hover:after {
+        background-color: #1db7bf;
+    }
+
+
+    .btn-icon[title]:hover:after {
+        opacity: 1;
+    }
+
+    .btn-details,
+    .btn-edit,
+    .btn-info {
+        font-size: 14px;
+        padding: 8px;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: transform 0.3s ease-in-out;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .btn-details {
+        background-color: #28a745; /* Green color for payment button */
+    }
+
+    .btn-info {
+        background-color: #1db7bf;
+    }
+
+    .btn-edit {
+        background-color: #007bff; /* Blue color for edit button */
+    }
+
+
+
+        .btn-details:hover,
+        .btn-edit:hover {
+            transform: translateY(-2px);
+        }
+
+    /* DataTables styles */
+    #transTable_filter {
+        display: none;
+    }
+
+    #transTable_length {
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center mb-4">Payment History List</h2>
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <label for="projectDropdown" class="form-label">Select Project:</label>
+            <select class="form-control" id="projectDropdown"></select>
+        </div>
+    </div>
+
+    <div class="input-group mb-3">
+        <input type="text" id="search" class="form-control" placeholder="Search..." aria-label="Search...">
+    </div>
+    <table id="transTable" style="border-radius: 8px;" class="table table-bordered">
+        <thead style="background-color: #01346b; color: #fff;">
+            <tr>
+                <th>Registration Number</th>
+                <th>Total Amount</th>
+                <th>Latest Payment Date</th>
+                <th>Customer Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tab">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+
+          $.ajax({
+            url: '@Url.Action("GetProjectsList", "Inventory")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (projects) {
+                populateProjectDropdown(projects);
+            },
+            error: function (errormessage) {
+                console.log(errormessage.responseText);
+            }
+        });
+
+
+
+
+        $('#search').keyup(function () {
+            search_table($(this).val());
+        });
+
+        function search_table(value) {
+            $('#tab tr').each(function () {
+                var found = false;
+                $(this).each(function () {
+                    if ($(this).text().toLowerCase().indexOf(value.toLowerCase()) >= 0) {
+                        found = true;
+                    }
+                });
+
+                found ? $(this).show() : $(this).hide();
+            });
+        }
+
+
+
+    });
+
+     function populateProjectDropdown(projects) {
+            var projectDropdown = $('#projectDropdown');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project'));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+
+            // Add an event handler for the project dropdown
+            projectDropdown.change(function () {
+                var selectedProjectId = $(this).val();
+                console.log('Selected Project ID:', selectedProjectId);
+
+                // Make an AJAX request to the server to get inventory data based on the selected project
+                $.ajax({
+                    url: '@Url.Action("GetPaymentHistoryList", "PaymentHistory")',
+                    type: 'GET',
+                    dataType: 'json',
+                    data: { projectId: selectedProjectId },
+                    success: function (paymenthistorylist) {
+                        console.log(paymenthistorylist);
+                        // Update the table with the new inventory data
+                        updatePaymentHistoryTable(paymenthistorylist);
+                    },
+                    error: function (errormessage) {
+                        console.log(errormessage.responseText);
+                    }
+                });
+            });
+    }
+
+
+
+
+
+
+    if (typeof $.fn.DataTable === 'undefined') {
+        console.error("DataTables not loaded");
+    } else {
+        $('#transTable').DataTable({
+            "paging": true,
+            "pageLength": 10,
+            "lengthChange": false,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true
+        });
+    }
+
+    // Event handler for search input
+    $('#search').keyup(function () {
+        if (typeof $.fn.DataTable !== 'undefined') {
+            $('#transTable').DataTable().search($(this).val()).draw();
+        }
+    });
+
+    function updatePaymentHistoryTable(paymenthistorylist) {
+        console.log('entered payment history table');
+    var table = $('#transTable').DataTable();
+
+    // Clear the existing rows from the table
+    table.clear();
+
+        $.each(paymenthistorylist, function (index, paymentlist) {
+        // Convert the timestamp to a Date object
+            var date = new Date(parseInt(paymentlist.LatestPaymentDate.substr(6)));
+
+        // Format the date as desired without spaces
+        var formattedDate = date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit'
+        }).replace(/ /g, ''); // Remove spaces
+
+        var row = $('<tr>').append(
+
+            $('<td>').text(paymentlist.RegNumber),
+            $('<td>').text(paymentlist.TotalAmount),
+            $('<td>').text(paymentlist.DisplayPaymentDate),
+            $('<td>').text(paymentlist.Name),
+
+
+            $('<td>').append(
+                $('<div>').addClass('d-flex').append(
+
+                    $('<i>').addClass('fas fa-info-circle btn-icon btn-details').attr('title', 'Details').on('click', function () {
+
+                        $('#regNumberPlaceholder').text(paymentlist.RegNumber + " ( Total Payments: " + ")");
+
+                            $.ajax({
+                                url: '@Url.Action("GetPaymentDetails", "PaymentHistory")',
+                                type: 'GET',
+                                data: { regNumber: paymentlist.RegNumber },
+                                success: function (data) {
+                                    showDetailsPopup(data);
+                                },
+                                error: function () {
+                                    alert('Error loading payment details.');
+                                }
+                            });
+                    }),
+
+                )
+            )
+        );
+
+        table.row.add(row);
+    });
+
+    // Draw the table after adding all rows
+    table.draw();
+}
+
+
+
+    function showDetailsPopup(details) {
+        // Create a modal
+        var modal = $('<div class="modal" tabindex="-1" role="dialog"></div>');
+        var modalDialog = $('<div class="modal-dialog" role="document"></div>');
+        var modalContent = $('<div class="modal-content"></div>');
+        var modalHeader = $('<div class="modal-header"><h5 class="modal-title">Payments Details - ' + details[0].Name + '  ' + details[0].RegNumber + '</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>');
+        var modalBody = $('<div class="modal-body"></div>');
+
+        // Create a table to display details
+        var table = $('<table class="table table-bordered"></table>');
+        var tableHeaders = $('<tr><th>CustId</th><th>Payment Type</th><th>Amount </th><th>PaymentDate</th></tr>');
+        table.append(tableHeaders);
+
+        // Loop through the details and create table rows
+        for (var i = 0; i < details.length; i++) {
+            var detail = details[i];
+            var detailRow = $('<tr></tr>');
+
+            var name = $('<td>' + detail.Name + '</td>');
+            detailRow.append(name);
+
+            var paymenttypename = $('<td>' + detail.PaymentType_Name + '</td>');
+            detailRow.append(paymenttypename);
+
+            var amount = $('<td>' + detail.Amount + '</td>');
+            detailRow.append(amount);
+
+            var PaymentDate = $('<td>' + detail.DisplayPaymentDate + '</td>');
+            detailRow.append(PaymentDate);
+
+            table.append(detailRow);
+        }
+
+        modalBody.append(table);
+        modalContent.append(modalHeader, modalBody);
+        modalDialog.append(modalContent);
+        modal.append(modalDialog);
+
+        // Append the modal to the body and show it
+        $('body').append(modal);
+        modal.modal('show');
+    }
+
+</script>

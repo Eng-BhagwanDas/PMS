@@ -1,0 +1,31 @@
+06/01/2024 00:02:32 : Info:Entering Method GetUserDetails
+06/01/2024 00:03:19 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:03:19 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:03:19 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:03:20 : Info:Reading payment details from the database
+06/01/2024 00:03:20 : Info:print list
+06/01/2024 00:08:25 : Info:Entering Method GetUserDetails
+06/01/2024 00:16:35 : Info:Entering Method GetUserDetails
+06/01/2024 00:17:14 : Info:Entering Method GetAllProjects :: 
+06/01/2024 00:17:50 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:17:50 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:17:50 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:17:50 : Info:Reading payment details from the database
+06/01/2024 00:17:50 : Info:print list
+06/01/2024 00:45:40 : Info:Entering Method GetUserDetails
+06/01/2024 00:46:26 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:46:26 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:46:26 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:46:26 : Info:Reading payment details from the database
+06/01/2024 00:46:26 : Info:print list
+06/01/2024 00:50:11 : Info:Entering Method GetUserDetails
+06/01/2024 00:51:00 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:51:00 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:51:00 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:51:00 : Info:Reading payment details from the database
+06/01/2024 00:51:00 : Info:print list
+06/01/2024 00:53:06 : Info:Entering Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:53:06 : Info:Entering try block Method GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:53:06 : Info:Sql Connection Succeed GetPaymentDetailsByDueDateAndRegnumberForPrint
+06/01/2024 00:53:06 : Info:Reading payment details from the database
+06/01/2024 00:53:06 : Info:print list

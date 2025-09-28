@@ -1,0 +1,900 @@
+﻿@model Property_Management_System.Models.Registration
+
+@{
+    ViewBag.Title = "Add Registration";
+}
+
+<h2>Add Registration</h2>
+
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+
+
+<style>
+    .loader-container {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .loader {
+        border: 8px solid #f3f3f3;
+        border-top: 8px solid #3498db;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .select2-container {
+        width: 75%; 
+        z-index: 1000; 
+    }
+
+    /* Style for Select2 search input */
+    .select2-search__field {
+        width: 100%; 
+        box-sizing: border-box;
+    }
+
+    /* Style for Select2 dropdown items */
+    .select2-results__options {
+        max-height: 200px; 
+        overflow-y: auto; 
+        background-color: white; 
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    /* Style for Select2 dropdown item */
+    .select2-results__option {
+        display: block; /* Adjust the padding as needed */
+    }
+
+    /* Style for Select2 selected option */
+    .select2-selection__choice {
+        padding: 4px; /
+    }
+</style>
+
+@using (Html.BeginForm("AddRegistration", "Registration", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+
+    if (Model.BookingId != 0)
+    {
+        @Html.HiddenFor(model => model.BookingId, new { @class = "form-control", id = "bookingid_param" })
+    }
+
+
+    <div id="loader" class="loader-container" style="display:none">
+        <div class="loader"></div>
+    </div>
+
+    <div class="form-group">
+        <label for="AppNumber" class="col-form-label">ApplicationNumber</label>
+        <input type="text" class="form-control" id="AppNumber" name="AppNumber" placeholder="Enter AppNumber" readonly>
+        <span class="text-danger">@Html.ValidationMessageFor(model => model.AppNumber)</span>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <label for="projectDropdown" class="form-label">Select Project:</label>
+            <select class="form-control" id="projectDropdown"></select>
+            @*@Html.TextBoxFor(model => model.Project_Id, new { @id = "selectedProjectIdInput" })*@
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="col-form-label">Customer</label>
+        <select class="form-control select2" id="CustomerDropDown">
+            <option value="">Select Customer</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="col-form-label">Category</label>
+        <select class="form-control" id="CategoryDropDown">
+            <option value="">Select Category</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="col-form-label">Type</label>
+        <select class="form-control" id="TypeDropDown">
+            <option value="">Select Type</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="col-form-label">Inventory</label>
+        <select class="form-control" id="inventoryDropdown">
+            <option value="">Select Inventory</option>
+        </select>
+    </div>
+
+
+    <div class="form-group">
+        <label for="Description" class="col-form-label">Description</label>
+        <textarea class="form-control" id="Description" name="Description" placeholder="Enter Description"></textarea>
+        <span class="text-danger">@Html.ValidationMessageFor(model => model.Description)</span>
+    </div>
+
+    <div class="form-group">
+        <label for="scheduleDropdown" class="col-form-label">Schedule</label>
+        <select id="scheduleDropdown" class="form-control">
+            <option value="">Select Schedule</option>
+        </select>
+        <span class="text-danger">@Html.ValidationMessageFor(model => model.createschedule_id)</span>
+    </div>
+
+    <div class="form-group">
+        <label for="DownPayment" class="col-form-label">Down Payment</label>
+        <input type="text" class="form-control" id="DownPayment" name="DownPayment" placeholder="Enter DownPayment" readonly>
+        <span class="text-danger">@Html.ValidationMessageFor(model => model.DownPayment)</span>
+    </div>
+
+    <div class="form-group">
+        <label for="Reg_date" class="col-form-label">Registration Date</label>
+        <input type="date" class="form-control" id="Reg_date" name="Reg_date">
+        <span class="text-danger">@Html.ValidationMessageFor(model => model.Reg_date)</span>
+    </div>
+
+    <div class="form-group">
+        <label for="Reg_date" class="col-form-label">Start Schedule Date</label>
+        <input type="date" class="form-control" id="schedule_date" name="schedule_date">
+        @*<span class="text-danger">@Html.ValidationMessageFor(model => model.Reg_date)</span>*@
+    </div>
+
+
+
+    <div class="mb-3">
+        <button class="btn btn-sm btn-outline-primary" type="button" value="Submit" onclick="AddRegistration();">Add  Registration</button>
+    </div>
+
+    <!-- Payment Details Table -->
+    <table id="paymentDetailsTable" class="table">
+        <thead>
+            <tr>
+                <th>Payment Type ID</th>
+                <th>Payment Type</th>
+                <th>Amount</th>
+                <th>Months Gap</th>
+                <th>Total Installments</th>
+                <th>Total Amount to be Paid</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Special Conditions Table -->
+    <table id="specialConditionsTable" class="table">
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Payment Type ID</th>
+                <th>Payment Type</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+}
+
+<script>
+    $(document).ready(function () {
+        // Load jQuery if not already loaded
+        if (typeof jQuery === 'undefined') {
+            $.getScript('https://code.jquery.com/jquery-3.6.4.min.js', function () {
+                initSelect2();
+            });
+        } else {
+            initSelect2();
+        }
+
+        function initSelect2() {
+            // Load Select2 script dynamically
+            $.getScript('https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js', function () {
+                // Initialize Select2 for the CategoryDropDown
+                $('#CustomerDropDown').select2({
+                    placeholder: 'Search for a Customer',
+                    allowClear: true,
+                    width: '100%' 
+                });
+            });
+        }
+    });
+</script>
+
+
+<script>
+    $(document).ready(function () {
+
+
+        $(document).ready(function () {
+
+
+
+    var projectsPromise = $.ajax({
+        url: '@Url.Action("GetProjectsList", "Inventory")',
+        type: 'GET',
+        dataType: 'json'
+    });
+
+
+    var customersPromise = $.ajax({
+        url: '@Url.Action("GetCustomersLists", "Registration")',
+        type: 'GET',
+        dataType: 'json'
+    });
+
+    var categoriesPromise = $.ajax({
+        url: '@Url.Action("GetCategoriesLists", "Registration")',
+        type: 'GET',
+        dataType: 'json'
+    });
+
+    var typesPromise = $.ajax({
+        url: '@Url.Action("GetTypesLists", "Registration")',
+        type: 'GET',
+        dataType: 'json'
+    });
+
+    // Use $.when to wait for all promises to be resolved
+    $.when(projectsPromise, customersPromise, categoriesPromise, typesPromise).done(function (projects, customers, categories, types) {
+        populateProjectDropdown(projects[0]);
+        updateCustomersDropdown(customers[0]);
+        updateCategoriesDropdown(categories[0]);
+        updateTypesDropdown(types[0]);
+
+        // Now fetch booking info
+        var bookingIdParam = $('#bookingid_param').val();
+        console.log('bookingIdParam:', bookingIdParam);
+
+        if (bookingIdParam) {
+            // Fetch Booking info
+            $.ajax({
+                url: '@Url.Action("GetRegInfoForBookingId", "Registration")',
+                type: 'POST',
+                data: { bookingId: bookingIdParam },
+                dataType: 'json',
+                success: function (bookingInfo) {
+                    console.log('custid', bookingInfo.Cust_ID);
+                    console.log('Projectid', bookingInfo.Project_Id);
+                    console.log('Categoryid', bookingInfo.CategoryId);
+                    console.log('Type', bookingInfo.TypeId);
+
+                    $('#AppNumber').val(bookingInfo.AppNumber);
+                    $('#projectDropdown').val(bookingInfo.Project_Id);
+                    $('#CustomerDropDown').val(bookingInfo.Cust_ID);
+                    $('#CategoryDropDown').val(bookingInfo.CategoryId);
+                    $('#TypeDropDown').val(bookingInfo.TypeId);
+
+
+
+                    // Now update the inventory dropdown
+                    updateInventoryDropdown();
+                },
+                error: function (errormessage) {
+                    console.log(errormessage.responseText);
+                }
+            });
+        }
+    });
+});
+
+        var startScheduleDate = new Date();
+
+        // Handle the change event for the schedule date input
+        $('#schedule_date').change(function () {
+            // Get the selected date from the input field
+            var selectedDate = new Date($(this).val());
+
+            // Update lastDueDate to the selected date
+            startScheduleDate = selectedDate;
+
+            // Clear existing rows
+            $('#paymentDetailsTable tbody').empty();
+            $('#specialConditionsTable tbody').empty();
+
+            console.log('Start Schedule Date:', startScheduleDate);
+            updateScheduleDropdownOptions();
+
+
+        });
+
+        // Set up the change event handler for the schedule dropdown
+        var scheduleDropdown = $('#scheduleDropdown');
+        scheduleDropdown.change(function () {
+            var selectedScheduleId = $(this).val();
+            console.log('Selected createschedule_id:', selectedScheduleId);
+
+            // Fetch total amount to be paid
+            var requestData = { createschedule_id: selectedScheduleId };
+            console.log('Request Data:', requestData);
+
+            $.ajax({
+                url: '@Url.Action("GetTotalAmountToBePaid", "Registration")',
+                type: 'POST',
+                data: requestData,
+                success: function (totalAmountToBePaid) {
+                    console.log('Total Amount to be Paid:', totalAmountToBePaid);
+
+                    // Check if the response is valid before setting the value
+                    if (totalAmountToBePaid !== null && totalAmountToBePaid !== undefined) {
+                        console.log('Setting DownPayment value:', totalAmountToBePaid);
+                        $('#DownPayment').val(totalAmountToBePaid);
+                    } else {
+                        console.log('Invalid response from server.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error fetching total amount to be paid:', error);
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("GetPaymentDetailsBySchedule", "Registration")',
+                type: 'POST',
+                data: requestData,
+                success: function (paymentDetails) {
+                    console.log('Payment Details:', paymentDetails);
+
+                    // Clear existing rows
+                    $('#paymentDetailsTable tbody').empty();
+                    $('#specialConditionsTable tbody').empty();
+
+                    if (Array.isArray(paymentDetails)) {
+                        // Separate payment type ID 1 and the rest
+                        var paymentType1 = paymentDetails.find(detail => detail.paymenttype_id === 1);
+                        var otherPaymentTypes = paymentDetails.filter(detail => detail.paymenttype_id !== 1);
+
+                        // Display payment type ID 1 on top
+                        displayPaymentDetails([paymentType1]);
+
+                        // Sort other payment types in reverse order
+                        otherPaymentTypes.sort((a, b) => b.paymenttype_id - a.paymenttype_id);
+
+                        // Display other payment types
+                        displayPaymentDetails(otherPaymentTypes);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Error fetching payment details:', error);
+                }
+            });
+
+
+            //format date function
+            function formatDateToYYYYMMDD(date) {
+                var year = date.getFullYear();
+
+                // Get the month and pad it with a leading zero if necessary
+                var month = (date.getMonth() + 1).toString().padStart(2, '0');
+
+                // Get the day and pad it with a leading zero if necessary
+                var day = date.getDate().toString().padStart(2, '0');
+
+                // Concatenate the year, month, and day with a hyphen
+                var formattedDate = `${year}-${month}-${day}`;
+
+                return formattedDate;
+            }
+
+            function displayPaymentDetails(details) {
+                var specialConditionsTableBody = $('#specialConditionsTable tbody');
+                var existingDueDates = [];
+                var srNo = 1;
+
+                // Define payment type mapping
+                var paymentTypeMap = {
+                    1: "Downpayment",
+                    2: "Monthly",
+                    3: "Quarterly",
+                    4: "Half Yearly",
+                    5: "Possession",
+                    6: "Grey Structure"
+                };
+
+                details.forEach(function (paymentDetail) {
+                    var row = $('<tr>');
+                    row.append($('<td>').text(paymentDetail.paymenttype_id));
+                    row.append($('<td>').text(paymentTypeMap[paymentDetail.paymenttype_id] || "Unknown"));
+                    row.append($('<td>').text(paymentDetail.Amount));
+                    row.append($('<td>').text(paymentDetail.MonthsGap));
+                    row.append($('<td>').text(paymentDetail.TotalInstallments));
+                    row.append($('<td>').text(paymentDetail.TotalAmounttobePaid));
+                    $('#paymentDetailsTable tbody').append(row);
+
+                    //for downpayment
+                    if (paymentDetail.paymenttype_id === 1) {
+                        for (var i = 0; i < paymentDetail.TotalInstallments; i++) {
+                            var specialRow = $('<tr>');
+                            specialRow.append($('<td>').text(srNo++));
+                            specialRow.append($('<td>').text(paymentDetail.paymenttype_id));
+                            specialRow.append($('<td>').text(paymentTypeMap[paymentDetail.paymenttype_id] || "Unknown"));
+                            specialRow.append($('<td>').text(paymentDetail.Amount));
+
+                            var dueDate = new Date();
+                            console.log(dueDate);
+
+                            if (i === 0) {
+
+
+                                specialRow.append($('<td id="downpayment_duedate">').text(dueDate.toLocaleDateString()));
+
+                                lastDueDate = new Date(dueDate);
+                                var dueDateInput = $('<input type="date" id="downpayment_duedate_update" class="datepicker">').val(dueDate.toLocaleDateString());
+                                specialRow.append($('<td>').append(dueDateInput));
+                                var saveduedate = $('<a class="btn-sm btn-success" onclick="save_downpayment_duedate();">Save</a>');
+                                specialRow.append($('<td>').append(dueDateInput));
+                                specialRow.append($('<td>').append(saveduedate));
+                                specialConditionsTableBody.append(specialRow);
+
+
+
+                            }
+
+                            else {
+                                lastDueDate.setMonth(lastDueDate.getMonth() + paymentDetail.MonthsGap);
+
+                                while (existingDueDates.includes(lastDueDate.toLocaleDateString())) {
+                                    lastDueDate.setMonth(lastDueDate.getMonth() + 1);
+                                }
+
+                                var currentDueDate = new Date(lastDueDate);
+                                specialRow.append($('<td>').text(currentDueDate.toLocaleDateString()));
+                                specialConditionsTableBody.append(specialRow);
+                                existingDueDates.push(currentDueDate.toLocaleDateString());
+                            }
+                        }
+                    }
+
+                    //for other payment types
+                    else {
+                        var start_scheduledate_forInstallments = startScheduleDate;
+                        var formattedDate = formatDateToYYYYMMDD(start_scheduledate_forInstallments);
+                        lastDueDate = new Date(formattedDate);
+
+                        for (var i = 0; i < paymentDetail.TotalInstallments; i++) {
+                            var installmentRow = $('<tr>');
+                            installmentRow.append($('<td>').text(srNo++));
+                            installmentRow.append($('<td>').text(paymentDetail.paymenttype_id));
+                            installmentRow.append($('<td>').text(paymentTypeMap[paymentDetail.paymenttype_id] || "Unknown"));
+                            installmentRow.append($('<td>').text(paymentDetail.Amount));
+
+                            lastDueDate.setMonth(lastDueDate.getMonth() + paymentDetail.MonthsGap);
+
+                            while (existingDueDates.includes(lastDueDate.toLocaleDateString())) {
+                                lastDueDate.setMonth(lastDueDate.getMonth() + 1);
+                            }
+
+                            lastDueDate.setDate(10);
+
+                            var currentDueDate = new Date(lastDueDate);
+                            installmentRow.append($('<td>').text(currentDueDate.toLocaleDateString()));
+                            specialConditionsTableBody.append(installmentRow);
+                            existingDueDates.push(currentDueDate.toLocaleDateString());
+                        }
+                    }
+                });
+
+                var tableRows = specialConditionsTableBody.find('tr').toArray();
+                tableRows.sort(function (a, b) {
+                    var dateA = new Date($(a).find('td:last').text());
+                    var dateB = new Date($(b).find('td:last').text());
+
+                    if (dateA < dateB) return -1;
+                    if (dateA > dateB) return 1;
+                    return 0;
+                });
+
+                specialConditionsTableBody.empty();
+
+                tableRows.forEach(function (row) {
+                    specialConditionsTableBody.append(row);
+                });
+            }
+
+
+        });
+
+
+
+
+
+        //update Types drop down list
+
+        function updateTypesDropdown(TypesList) {
+            var dropdown = $('#TypeDropDown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Type'));
+
+            // Add customers to the dropdown
+            TypesList.forEach(function (type) {
+                dropdown.append($('<option>').val(type.TypeID).text(type.TypeName));
+            });
+
+            // Add event listener for the change event
+            dropdown.change(function () {
+                // Get the selected Cust_ID
+                var SelectedTypeId = $(this).val();
+
+                // Log the selected Cust_ID to the console
+                console.log('Selected Type_ID:', SelectedTypeId);
+            });
+        }
+
+
+
+
+
+        //update category drop down list
+
+        function updateCategoriesDropdown(categoriesList) {
+            var dropdown = $('#CategoryDropDown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Category'));
+
+            // Add customers to the dropdown
+            categoriesList.forEach(function (category) {
+                dropdown.append($('<option>').val(category.CategoryId).text(category.CategoryName));
+            });
+
+            // Add event listener for the change event
+            dropdown.change(function () {
+                // Get the selected Cust_ID
+                var SelectedCategoryId = $(this).val();
+
+                // Log the selected Cust_ID to the console
+                console.log('Selected Category_ID:', SelectedCategoryId);
+            });
+        }
+
+
+
+        // Update customers dropdown list with Select2 support
+        function updateCustomersDropdown(customersList) {
+
+
+            var dropdown = $('#CustomerDropDown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Customer'));
+
+            // Add customers to the dropdown
+            customersList.forEach(function (customer) {
+                dropdown.append($('<option>').val(customer.Value).text(customer.Text));
+            });
+
+
+            // Add event listener for the change event
+            dropdown.on('change', function () {
+                // Get the selected Cust_ID
+                var selectedCustomerId = $(this).val();
+
+                // Log the selected Cust_ID to the console
+                console.log('Selected Cust_ID:', selectedCustomerId);
+            });
+        }
+
+
+
+        function updateScheduleDropdown(schedules) {
+            var dropdown = $('#scheduleDropdown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Schedule'));
+
+            // Add schedules to the dropdown
+            schedules.forEach(function (schedule) {
+                dropdown.append($('<option>').val(schedule.createschedule_id).text(schedule.Schedule_name));
+            });
+        }
+
+
+        $('#CategoryDropDown, #TypeDropDown').change(updateScheduleDropdownOptions);
+
+        function updateScheduleDropdownOptions() {
+            var selectedCategoryId = $('#CategoryDropDown').val();
+            var selectedTypeId = $('#TypeDropDown').val();
+
+            // Make an AJAX call to fetch inventory based on selected values
+            $.ajax({
+                url: '@Url.Action("GetSchedulesList", "Registration")',
+                type: 'GET',
+                data: {
+                    categoryId: selectedCategoryId,
+                    typeId: selectedTypeId,
+
+                },
+                success: function (schedules) {
+                    // Update the inventory dropdown
+                    updateScheduleDropdown
+                        (schedules);
+                },
+                error: function () {
+                    console.log('Error fetching schedules');
+                }
+            });
+        }
+
+
+        function populateProjectDropdown(projects) {
+            var projectDropdown = $('#projectDropdown');
+            projectDropdown.empty();
+
+            // Add a default option
+            projectDropdown.append($('<option></option>').val('').text('Select Project').prop("disabled", true));
+
+            $.each(projects, function (index, project) {
+                projectDropdown.append($('<option></option>').attr('value', project.Project_Id).text(project.Project_Name));
+            });
+
+            // Add an event handler for the project dropdown
+            projectDropdown.on('change', function () {
+                var selectedProjectId = $(this).val();
+                $('#selectedProjectId').text(selectedProjectId);
+                $('#selectedProjectIdInput').val(selectedProjectId);
+            });
+        }
+        // Add event listeners for change events on Category, Type, and project dropdowns
+        $('#CategoryDropDown, #TypeDropDown, #projectDropdown').change(updateInventoryDropdown);
+
+        function updateInventoryDropdown() {
+            var selectedCategoryId = $('#CategoryDropDown').val();
+            var selectedTypeId = $('#TypeDropDown').val();
+            var selectedProjectId = $('#projectDropdown').val();
+
+            // Make an AJAX call to fetch inventory based on selected values
+            $.ajax({
+                url: '@Url.Action("GetInventoryList", "Registration")',
+                type: 'GET',
+                data: {
+                    categoryId: selectedCategoryId,
+                    typeId: selectedTypeId,
+                    projectId: selectedProjectId
+                },
+                success: function (inventoryList) {
+                    // Update the inventory dropdown
+                    updateInventoryDropdownOptions(inventoryList);
+                },
+                error: function () {
+                    console.log('Error fetching inventory');
+                }
+            });
+        }
+
+
+        // Function to update the inventory dropdown options
+        function updateInventoryDropdownOptions(inventoryList) {
+            var dropdown = $('#inventoryDropdown');
+            dropdown.empty();
+
+            // Add default option
+            dropdown.append($('<option>').val('').text('Select Inventory'));
+
+            // Add inventory options to the dropdown
+            inventoryList.forEach(function (inventory) {
+                dropdown.append($('<option>').val(inventory.Value).text(inventory.Text));
+            });
+        }
+
+    });
+
+
+
+    function AddRegistration() {
+
+        var duedate_downpayment = $('#downpayment_duedate').val();
+        console.log('Aduedate : ', duedate_downpayment);
+        $('#loader').show();
+
+        console.log('AddRegistration function called');
+
+        var isValid = validateRegistration();
+        if (!isValid) {
+            $('#loader').hide();
+            return false;
+        }
+
+        // Get values from the form
+        var createdBy = "@Session["username"]";
+        var BookingId = $('#bookingid_param').val();
+        var regNumber = $('#RegNumber').val();
+        var appNumber = $('#AppNumber').val();
+        var project_Id = $('#projectDropdown').val();
+        var cust_ID = $('#CustomerDropDown').val();
+        var categoryId = $('#CategoryDropDown').val();
+        var typeId = $('#TypeDropDown').val();
+        var Inventory_ID = $('#inventoryDropdown').val();
+        var description = $('#Description').val();
+        var scheduleId = $('#scheduleDropdown').val();
+        var downPayment = $('#DownPayment').val();
+        var regDate = $('#Reg_date').val();
+
+        // Create registration object
+        var registration = {
+            CreatedBy: createdBy,
+            BookingId: BookingId,
+            RegNumber: regNumber,
+            AppNumber: appNumber,
+            Project_Id: project_Id,
+            Cust_ID: cust_ID,
+            CategoryId: categoryId,
+            TypeId: typeId,
+            Inventory_ID: Inventory_ID,
+            Description: description,
+            createschedule_id: scheduleId,
+            DownPayment: downPayment,
+            Reg_date: regDate
+
+        };
+
+
+
+        // Set values before the loop
+    var createdBy = "@Session["username"]";
+    var project_Id = $('#projectDropdown').val();
+    var cust_ID = $('#CustomerDropDown').val();
+    var regNumber = $('#RegNumber').val();
+
+    var paymentHistories = [];
+
+    $("#specialConditionsTable tbody tr").each(function () {
+        var row = $(this);
+        var paymentHistory = {};
+        paymentHistory.paymenttype_id = row.find("td").eq(1).text();
+        paymentHistory.Amount = row.find("td").eq(3).text();
+        console.log(' Amount:', paymentHistory.Amount);
+        paymentHistory.DueDate = row.find("td").eq(4).text();
+        console.log('Due Date:', paymentHistory.DueDate);
+        //paymentHistory.DueDate = row.find("td").eq(4).text();
+        //console.log('Due Date:', paymentHistory.DueDate);
+
+        paymentHistory.createdBy = createdBy;
+        paymentHistory.project_Id = project_Id;
+        paymentHistory.cust_ID = cust_ID;
+        paymentHistory.RegNumber = regNumber;
+
+        paymentHistories.push(paymentHistory);
+    });
+
+
+        // Create RegistrationPaymentCommon object
+        var model = {
+            registration: registration,
+            paymentHistories: paymentHistories
+        };
+
+
+        // Send the data to the server using AJAX
+        $.ajax({
+            url: "/Registration/AddRegistration",
+            data: JSON.stringify(model),
+            type: "POST",
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (result) {
+                // Clear form fields after successful submission
+                $('#RegNumber').val("");
+                $('#AppNumber').val("");
+                $('#loader').hide();
+
+                var successMessage = "Registration Added Successfully!";
+
+
+                Swal.fire({
+                    icon: 'success',
+                    title: successMessage,
+                    showConfirmButton: true,
+                    timer: 3000
+                });
+
+                //get and pass regnumber to UploadFiles controller
+                var regNumber = result.reg;
+                window.location.href = '/Registration/UploadFiles/' + regNumber;
+
+
+
+            },
+            error: function (errormessage) {
+                alert(errormessage.responseText);
+            }
+        });
+    }
+
+
+    function save_downpayment_duedate() {
+        console.log('save_downpayment_duedate function called');
+
+        var duedate_downpayment = $('#downpayment_duedate_update').val();
+        console.log('duedate : ', duedate_downpayment);
+
+        // Convert to a Date object
+        const datenew = new Date(duedate_downpayment);
+
+        // Ensure the date is correctly parsed
+        if (isNaN(datenew.getTime())) {
+            console.error('Invalid date format. Please check the input.');
+            return;
+        }
+
+        console.log('Date object: ', datenew);
+
+       
+
+        var updatedduedate = new Intl.DateTimeFormat('en-US').format(datenew);
+        console.log('Formatted date string: ', updatedduedate);
+
+        // Update the date in the element with id="downpayment_duedate"
+        $('#downpayment_duedate').text(updatedduedate);
+    }
+
+
+
+    function validateRegistration() {
+
+        var project_Id = $('#projectDropdown').val();
+        var cust_ID = $('#CustomerDropDown').val();
+        var categoryId = $('#CategoryDropDown').val();
+        var typeId = $('#TypeDropDown').val();
+        var Inventory_ID = $('#inventoryDropdown').val();
+        var description = $('#Description').val();
+        var scheduleId = $('#scheduleDropdown').val();
+        var downPayment = $('#DownPayment').val();
+        var regDate = $('#Reg_date').val();
+
+        // Check if any field is empty
+        if (project_Id === "" || cust_ID === "" || categoryId === "" || typeId === "" || Inventory_ID === "" || description === "" || scheduleId === "" || downPayment === "" || regDate === "") {
+            showToast("Fill in all fields!", "error");
+            return false;
+        }
+
+
+
+        return true;
+
+    }
+
+    function showToast(message, type) {
+        Swal.fire({
+            icon: type,
+            title: message,
+            showConfirmButton: true,
+            timer: 3000
+        });
+    }
+
+
+</script>
